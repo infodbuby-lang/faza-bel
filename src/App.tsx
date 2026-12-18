@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { Seo } from "@/components/seo";
 import HomePage from "@/pages/Home";
 import ContactsPage from "@/pages/Contacts";
 import ElektrosnabzheniePage from "@/pages/Elektrosnabzhenie";
@@ -18,10 +19,12 @@ function ScrollToTop() {
   return null;
 }
 
-export default function App() {
+export function AppRoutes() {
+  const { pathname } = useLocation();
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
+      <Seo pathname={pathname} />
       <div className="min-h-screen bg-white font-sans text-[#15171b] antialiased">
         <SiteHeader />
         <Routes>
@@ -38,6 +41,14 @@ export default function App() {
         </Routes>
         <SiteFooter />
       </div>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

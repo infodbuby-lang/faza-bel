@@ -1,0 +1,46 @@
+import { useEffect } from "react";
+import { canonicalUrl, jsonLd, pageByPath } from "@/lib/seo";
+
+function upsertMeta(name: string, content: string) {
+  let tag = document.querySelector(`meta[name="${name}"]`);
+  if (!tag) {
+    tag = document.createElement("meta");
+    tag.setAttribute("name", name);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute("content", content);
+}
+
+function upsertCanonical(href: string) {
+  let tag = document.querySelector('link[rel="canonical"]');
+  if (!tag) {
+    tag = document.createElement("link");
+    tag.setAttribute("rel", "canonical");
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute("href", href);
+}
+
+function upsertJsonLd(data: unknown) {
+  let tag = document.querySelector('script[data-seo="jsonld"]');
+  if (!tag) {
+    tag = document.createElement("script");
+    tag.setAttribute("type", "application/ld+json");
+    tag.setAttribute("data-seo", "jsonld");
+    document.head.appendChild(tag);
+  }
+  tag.textContent = JSON.stringify(data);
+}
+
+export function Seo({ pathname }: { pathname: string }) {
+  const page = pageByPath(pathname);
+
+  useEffect(() => {
+    document.title = page.title;
+    upsertMeta("description", page.description);
+    upsertCanonical(canonicalUrl(page.path));
+    upsertJsonLd(jsonLd(page.path));
+  }, [page]);
+
+  return null;
+}

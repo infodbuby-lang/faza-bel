@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /cart/
+Disallow: /search
+Disallow: /*?*
+
+User-agent: Yandex
+Allow: /
+Disallow: /admin/
+Disallow: /cart/
+Disallow: /search
+Disallow: /*?*
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&gclid&yclid&fbclid&ysclid
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: YandexAdditional
+Allow: /
+Disallow: /admin/
+Disallow: /cart/
+Disallow: /search
+Disallow: /*?*
+
+Sitemap: https://fazabel.by/sitemap.xml
