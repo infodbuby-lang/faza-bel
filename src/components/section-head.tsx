@@ -9,12 +9,16 @@ export function SectionHead({
   text,
   center = false,
   dark = false,
+  textClassName = "",
+  titleClassName = "",
 }: {
   label: string;
   title: string;
   text?: string;
   center?: boolean;
   dark?: boolean;
+  textClassName?: string;
+  titleClassName?: string;
 }) {
   return (
     <motion.div
@@ -33,13 +37,13 @@ export function SectionHead({
       <h2
         className={`mt-2 font-display text-3xl font-extrabold tracking-tight md:text-4xl ${
           dark ? "text-white" : "text-[#15171b]"
-        }`}
+        } ${titleClassName}`}
       >
         {title}
       </h2>
       {text && (
         <p
-          className={`mt-3 text-[15px] leading-relaxed ${dark ? "text-white/60" : "text-[#5d6168]"}`}
+          className={`mt-3 text-[15px] leading-relaxed ${dark ? "text-white/60" : "text-[#5d6168]"} ${textClassName}`}
         >
           {text}
         </p>

@@ -190,6 +190,8 @@ export function ElektroCycleSection() {
             label="Электроснабжение"
             title="Полный цикл работ по электроснабжению"
             text="Берём на себя весь процесс — от технических условий до ежегодной подготовки к осенне-зимнему периоду. Прокрутите страницу, чтобы перейти к следующему этапу."
+            textClassName="hidden lg:block"
+            titleClassName="max-lg:text-2xl"
           />
 
           <div className="mt-4 grid min-h-0 min-w-0 flex-1 gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
@@ -264,18 +266,20 @@ export function ElektroCycleSection() {
                 transition={{ duration: 0.35 }}
                 className="flex min-h-0 flex-1 flex-col"
               >
-                <div className="min-h-[140px] flex-1">
+                <div className="order-2 mt-2 h-[84px] shrink-0 lg:order-1 lg:mt-0 lg:h-auto lg:min-h-[140px] lg:flex-1">
                   <StageVisual index={active} />
                 </div>
-                <p className="mt-3 text-[12px] font-bold uppercase tracking-[0.08em] text-[#f47a20]">
-                  Этап {String(active + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-1 text-[15px] font-extrabold uppercase leading-snug text-[#15171b] md:text-lg">
-                  {ELEKTRO_STEPS[active]}
-                </h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#5d6168]">
-                  {HOW[active]}
-                </p>
+                <div className="order-1 lg:order-2">
+                  <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#f47a20] lg:mt-3">
+                    Этап {String(active + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-1 text-[15px] font-extrabold uppercase leading-snug text-[#15171b] md:text-lg">
+                    {ELEKTRO_STEPS[active]}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-relaxed text-[#5d6168]">
+                    {HOW[active]}
+                  </p>
+                </div>
               </motion.div>
             </div>
           </div>
