@@ -90,20 +90,6 @@ export function Hero() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="hero-kicker mt-4 flex items-center gap-3 text-lg font-semibold sm:text-xl md:mt-5 md:text-2xl"
-          style={{ color: ORANGE }}
-        >
-          <span
-            className="h-6 w-[3px] shrink-0 rounded-full"
-            style={{ background: ORANGE }}
-          />
-          <span>Инженерные системы под ключ</span>
-        </motion.div>
-
-        <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.18 }}
