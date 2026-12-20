@@ -8,7 +8,7 @@ import { CALLOUT_ITEMS, DISTRICTS, IMG, ORANGE } from "@/lib/constants";
 export default function VyzovElektrikaPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-[#15171b] py-16 text-white">
+      <section className="page-hero relative overflow-hidden bg-[#15171b] py-16 text-white">
         <img
           src={IMG.camera}
           alt=""
@@ -32,7 +32,7 @@ export default function VyzovElektrikaPage() {
           </p>
           <Link
             to="/contacts"
-            className="mt-8 flex w-fit items-center gap-2 rounded-md px-7 py-3.5 text-sm font-semibold text-white transition hover:brightness-110"
+            className="page-hero-cta mt-8 flex w-fit items-center gap-2 rounded-md px-7 py-3.5 text-sm font-semibold text-white transition hover:brightness-110"
             style={{ background: ORANGE }}
           >
             Вызвать электрика <ArrowRight size={15} />

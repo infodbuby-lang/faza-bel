@@ -40,7 +40,7 @@ export function ContactForm({ source }: { source: string }) {
   };
 
   const inputCls =
-    "mt-1.5 w-full border border-[#dfe1e4] bg-white px-4 py-3 text-sm text-[#15171b] outline-none transition placeholder:text-[#a4a8ae] focus:border-[#f47a20]";
+    "mt-1 w-full border border-[#dfe1e4] bg-white px-4 py-2.5 text-sm text-[#15171b] outline-none transition placeholder:text-[#a4a8ae] focus:border-[#f47a20]";
 
   return (
     <motion.div
@@ -48,14 +48,14 @@ export function ContactForm({ source }: { source: string }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.6 }}
-      className="bg-white p-8 text-[#15171b] md:p-10"
+      className="bg-white p-5 text-[#15171b] sm:p-6 md:p-7"
     >
       <h3 className="font-display text-2xl font-extrabold">Оставьте заявку</h3>
       <p className="mt-2 text-[14px] leading-relaxed text-[#5d6168]">
         Заполните форму — инженер перезвонит, ответит на вопросы и рассчитает
         стоимость. Обязательны только имя и телефон. Раздел: {source}.
       </p>
-      <form onSubmit={handleSubmit} className="mt-7 flex flex-col gap-4">
+      <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3">
         {/* ... (поля ввода остаются такими же) ... */}
         <label className="text-[13px] font-semibold">
           Имя *
@@ -93,7 +93,7 @@ export function ContactForm({ source }: { source: string }) {
           Сообщение{" "}
           <span className="font-normal text-[#a4a8ae]">(необязательно)</span>
           <textarea
-            rows={3}
+            rows={2}
             value={form.message}
             onChange={(e) => setForm({ ...form, message: e.target.value })}
             placeholder="Коротко опишите задачу или объект"

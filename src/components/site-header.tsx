@@ -17,10 +17,10 @@ export function SiteHeader() {
 
   return (
     <header
-      className="sticky top-0 z-50 bg-[#15171b] text-white"
+      className="site-header sticky top-0 z-50 bg-[#15171b] text-white"
       style={{ transform: "translateZ(0)", isolation: "isolate" }}
     >
-      <div className="border-b border-white/10">
+      <div className="header-top border-b border-white/10">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-1.5 text-[10px] text-white/50">
           <span className="hidden sm:inline">Работаем в Минске и Минской области</span>
           <div className="flex items-center gap-5">
@@ -36,7 +36,7 @@ export function SiteHeader() {
           </div>
         </div>
       </div>
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
+      <div className="header-main mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
         <Link to="/" onClick={close} className="shrink-0">
           <Logo />
         </Link>
@@ -97,7 +97,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="hidden border-t border-white/10 md:block">
+      <div className="header-sub hidden border-t border-white/10 md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-x-4 px-5 py-2.5 text-[10px] uppercase tracking-[0.08em] text-white/70 lg:gap-x-7">
           {SUBNAV.map((s, idx) => (
             <div key={s} className="flex items-center gap-x-4 lg:gap-x-7">
@@ -126,7 +126,7 @@ export function SiteHeader() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden border-t border-white/10 xl:hidden"
+            className="header-menu overflow-hidden border-t border-white/10 xl:hidden"
           >
             <div className="flex flex-col gap-3 px-5 py-4 text-sm">
               {NAV.map((item) => (

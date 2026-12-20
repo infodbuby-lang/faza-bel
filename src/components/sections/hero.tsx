@@ -42,7 +42,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   return (
     <span
       ref={ref}
-      className="font-display text-3xl font-extrabold text-white md:text-4xl"
+      className="hero-stat font-display text-2xl font-extrabold text-white sm:text-3xl md:text-4xl"
     >
       {n}
       {suffix}
@@ -52,7 +52,10 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden text-white">
+    <section
+      id="top"
+      className="hero-screen relative flex min-h-[calc(100svh-5.5rem)] flex-col justify-center overflow-hidden text-white md:min-h-[calc(100svh-8.75rem)]"
+    >
       <img
         src={IMG.hero}
         alt="Электроустановка"
@@ -75,7 +78,7 @@ export function Hero() {
         }}
       />
 
-      <div className="relative mx-auto flex max-w-7xl flex-col px-5 pb-20 pt-28 md:pt-36">
+      <div className="hero-inner relative mx-auto flex w-full max-w-7xl flex-col px-5 py-4 sm:py-8">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -90,7 +93,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="mt-6 flex items-center gap-3 text-xl font-semibold md:text-2xl"
+          className="hero-kicker mt-4 flex items-center gap-3 text-lg font-semibold sm:text-xl md:mt-5 md:text-2xl"
           style={{ color: ORANGE }}
         >
           <span
@@ -107,7 +110,7 @@ export function Hero() {
           className="mt-4 border-l-[3.5px] pl-4 md:pl-5"
           style={{ borderColor: ORANGE }}
         >
-          <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.08] tracking-tight md:text-6xl">
+          <h1 className="hero-title max-w-3xl font-display text-[clamp(1.55rem,4.6vw,3.25rem)] font-extrabold leading-[1.08] tracking-tight">
             Электроснабжение объекта: легальность работ и безопасность
             эксплуатации
           </h1>
@@ -117,7 +120,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.26 }}
-          className="mt-6 max-w-2xl text-[11px] leading-relaxed tracking-[0.1em] text-white/60"
+          className="hero-services mt-4 max-w-2xl text-[11px] leading-relaxed tracking-[0.1em] text-white/60"
         >
           <p>
             • ПРОЕКТИРОВАНИЕ • МОНТАЖ • НАЛАДКА • ЭФИ • ВВОД В ЭКСПЛУАТАЦИЮ
@@ -132,7 +135,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.34 }}
-          className="mt-10 flex flex-wrap gap-4"
+          className="hero-actions mt-6 flex flex-wrap gap-3 sm:gap-4"
         >
           <Link
             to="/contacts"
@@ -154,7 +157,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.45 }}
-          className="mt-16 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 sm:grid-cols-4"
+          className="hero-stats mt-4 grid grid-cols-2 gap-3 border-t border-white/10 pt-4 sm:mt-8 sm:grid-cols-4 sm:gap-6 sm:pt-6"
         >
           {STATS.map((s) => (
             <div key={s.label}>

@@ -12,7 +12,7 @@ import {
 export default function KonkurentnoePage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-[#15171b] py-16 text-white">
+      <section className="page-hero relative overflow-hidden bg-[#15171b] py-16 text-white">
         <img
           src={IMG.trading}
           alt=""

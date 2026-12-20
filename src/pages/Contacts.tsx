@@ -5,7 +5,7 @@ import { ORANGE } from "@/lib/constants";
 
 export default function ContactsPage() {
   return (
-    <section id="contact" className="bg-[#15171b] py-20 text-white">
+    <section id="contact" className="contacts-screen bg-[#15171b] py-8 text-white md:py-6">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2">
         <div>
           <SectionHead
@@ -14,7 +14,7 @@ export default function ContactsPage() {
             text="Оставьте заявку — инженер свяжется с вами, уточнит задачу и подготовит расчёт стоимости работ."
             dark
           />
-          <div className="mt-10 flex flex-col gap-5">
+          <div className="contacts-list mt-10 flex flex-col gap-5">
             <a
               href="tel:+375291060170"
               className="flex items-center gap-4 text-lg font-semibold"

@@ -12,3 +12,89 @@ html {
 body {
   background-color: #ffffff; /* Добавили эту строку */
 }
+
+@media (max-height: 560px) {
+  .site-header .header-top,
+  .site-header .header-sub {
+    display: none;
+  }
+
+  .site-header .header-main {
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .site-header .header-menu {
+    max-height: calc(100svh - 3.25rem);
+    overflow-y: auto;
+  }
+
+  .hero-screen {
+    min-height: calc(100svh - 3.25rem);
+  }
+
+  .hero-inner {
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+  }
+
+  .hero-kicker {
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.15rem, 3.2vw, 1.65rem);
+  }
+
+  .hero-services,
+  .hero-actions {
+    margin-top: 0.45rem;
+  }
+
+  .hero-actions a {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .hero-stats {
+    margin-top: 0.45rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding-top: 0.45rem;
+  }
+
+  .hero-stats .hero-stat {
+    font-size: 1.15rem;
+  }
+
+  .page-hero {
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+  }
+
+  .page-hero h1 {
+    font-size: 1.4rem;
+    line-height: 1.15;
+  }
+
+  .page-hero p {
+    margin-top: 0.45rem;
+  }
+
+  .page-hero-cta {
+    margin-top: 0.7rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .contacts-screen {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .contacts-screen .contacts-list {
+    margin-top: 0.75rem;
+    gap: 0.55rem;
+  }
+}
