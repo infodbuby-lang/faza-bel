@@ -42,7 +42,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   return (
     <span
       ref={ref}
-      className="hero-stat font-display text-2xl font-extrabold text-white sm:text-3xl md:text-4xl"
+      className="hero-stat font-display text-xl font-extrabold text-white sm:text-3xl md:text-4xl"
     >
       {n}
       {suffix}
@@ -83,7 +83,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-white/70"
+          className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-white/70 sm:text-[11px] sm:tracking-[0.2em]"
         >
           <MapPin size={13} style={{ color: ORANGE }} />
           <span>Работаем в Минске и Минской области</span>
@@ -96,7 +96,7 @@ export function Hero() {
           className="mt-4 border-l-[3.5px] pl-4 md:pl-5"
           style={{ borderColor: ORANGE }}
         >
-          <h1 className="hero-title max-w-3xl font-display text-[clamp(1.55rem,4.6vw,3.25rem)] font-extrabold leading-[1.08] tracking-tight">
+          <h1 className="hero-title max-w-3xl font-display text-[clamp(1.35rem,4.2vw,3.25rem)] font-extrabold leading-[1.12] tracking-tight">
             Электроснабжение объекта: легальность работ и безопасность
             эксплуатации
           </h1>
@@ -106,7 +106,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.26 }}
-          className="hero-services mt-4 max-w-2xl text-[11px] leading-relaxed tracking-[0.1em] text-white/60"
+          className="hero-services mt-5 max-w-2xl text-[10px] leading-relaxed tracking-[0.08em] text-white/60 sm:text-[11px] sm:tracking-[0.1em]"
         >
           <p>
             • ПРОЕКТИРОВАНИЕ • МОНТАЖ • НАЛАДКА • ЭФИ • ВВОД В ЭКСПЛУАТАЦИЮ
@@ -121,11 +121,11 @@ export function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.34 }}
-          className="hero-actions mt-6 flex flex-wrap gap-3 sm:gap-4"
+          className="hero-actions mt-6 flex flex-wrap gap-3 sm:mt-7 sm:gap-4"
         >
           <Link
             to="/contacts"
-            className="flex items-center gap-2 rounded-md px-7 py-3.5 text-sm font-semibold text-white transition hover:brightness-110"
+            className="flex items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold text-white transition hover:brightness-110 sm:px-7 sm:py-3.5"
             style={{ background: ORANGE }}
           >
             <span>Оставить заявку</span>
@@ -133,7 +133,7 @@ export function Hero() {
           </Link>
           <Link
             to="/uslugi"
-            className="rounded-md border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#15171b]"
+            className="rounded-md border border-white/30 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-[#15171b] sm:px-7 sm:py-3.5"
           >
             Наши направления
           </Link>
@@ -143,12 +143,12 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.45 }}
-          className="hero-stats mt-4 grid grid-cols-2 gap-3 border-t border-white/10 pt-4 sm:mt-8 sm:grid-cols-4 sm:gap-6 sm:pt-6"
+          className="hero-stats mt-6 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-white/10 pt-5 sm:mt-8 sm:grid-cols-4 sm:gap-6 sm:pt-6"
         >
           {STATS.map((s) => (
             <div key={s.label}>
               <Counter value={s.value} suffix={s.suffix} />
-              <p className="mt-1 text-[11px] uppercase tracking-[0.08em] text-white/50">
+              <p className="mt-1 text-[10px] uppercase tracking-[0.06em] text-white/50 sm:text-[11px] sm:tracking-[0.08em]">
                 {s.label}
               </p>
             </div>

@@ -26,6 +26,15 @@ export function SiteFooter() {
             Инженерные системы под ключ с 2021 года. Официально, с гарантией на
             работы.
           </p>
+          <div className="mt-4 max-w-sm text-[12px] leading-relaxed text-white/50">
+            <p>Общество с ограниченной ответственностью «СоюзДронСтрой»</p>
+            <p>УНП 691703359</p>
+            <p>
+              Юридический адрес: 222210, Республика Беларусь, Особая
+              экономическая зона Китайско-Белорусский индустриальный парк
+              «Великий камень».
+            </p>
+          </div>
           <p className="mt-4 text-[12px] text-white/40">fazabel.by</p>
         </div>
         <div>
@@ -58,16 +67,6 @@ export function SiteFooter() {
               Беларусь, г. Минск
             </li>
           </ul>
-        </div>
-      </div>
-      <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl px-5 py-8 text-[12px] leading-relaxed text-white/50">
-          <p>Общество с ограниченной ответственностью «СоюзДронСтрой»</p>
-          <p>УНП 691703359</p>
-          <p>
-            Юридический адрес: 222210, Республика Беларусь, Особая экономическая
-            зона Китайско-Белорусский индустриальный парк «Великий камень».
-          </p>
         </div>
       </div>
       <div className="border-t border-white/10">

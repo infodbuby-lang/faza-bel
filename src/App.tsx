@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Seo } from "@/components/seo";
@@ -13,8 +13,21 @@ import VyzovElektrikaPage from "@/pages/VyzovElektrika";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
+  useLayoutEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const html = document.documentElement;
+    const jump = () => {
+      html.style.scrollBehavior = "auto";
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      window.scrollTo(0, 0);
+    };
+    jump();
+    const frame = requestAnimationFrame(() => {
+      jump();
+      html.style.scrollBehavior = "";
+    });
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
   return null;
 }
