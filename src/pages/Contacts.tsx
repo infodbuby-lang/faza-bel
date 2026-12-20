@@ -40,7 +40,7 @@ export default function ContactsPage() {
               <span className="grid h-11 w-11 place-items-center rounded-md bg-white/10">
                 <MapPin size={18} style={{ color: ORANGE }} />
               </span>
-              Республика Беларусь, г. Минск — работаем по всей стране
+              Работаем в Минске и Минской области
             </div>
             <div className="flex items-center gap-4 text-sm text-white/70">
               <span className="grid h-11 w-11 place-items-center rounded-md bg-white/10">

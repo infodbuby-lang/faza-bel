@@ -61,9 +61,27 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/10">
+        <div className="mx-auto max-w-7xl px-5 py-8 text-[12px] leading-relaxed text-white/50">
+          <p>Общество с ограниченной ответственностью «СоюзДронСтрой»</p>
+          <p>УНП 691703359</p>
+          <p>
+            Юридический адрес: 222210, Республика Беларусь, Особая экономическая
+            зона Китайско-Белорусский индустриальный парк «Великий камень».
+          </p>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 py-6 text-[12px] text-white/40 md:flex-row">
           <span>
-            © 2026 ФАЗА.БЕЛ. Все права защищены. Сайт создан компанией ASIMO.BY
+            © 2026 ФАЗА.БЕЛ. Все права защищены. Сайт создан компанией{" "}
+            <a
+              href="https://asimo.by/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/70 underline underline-offset-2 transition hover:text-white"
+            >
+              ASIMO.BY
+            </a>
           </span>
           <span>fazabel.by</span>
         </div>

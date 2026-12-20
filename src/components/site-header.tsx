@@ -22,7 +22,7 @@ export function SiteHeader() {
     >
       <div className="border-b border-white/10">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-1.5 text-[10px] text-white/50">
-          <span className="hidden sm:inline">работаем по всей Беларуси</span>
+          <span className="hidden sm:inline">Работаем в Минске и Минской области</span>
           <div className="flex items-center gap-5">
             <a
               href="mailto:info@fazabel.by"

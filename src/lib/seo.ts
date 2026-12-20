@@ -1,5 +1,5 @@
 export const SITE = "https://fazabel.by";
-export const UPDATED = "2026-12-18";
+export const UPDATED = "2026-12-20";
 
 export type PageSeo = {
   path: string;
@@ -15,7 +15,7 @@ export const PAGES: PageSeo[] = [
     path: "/",
     title: "ФАЗА.БЕЛ — электроснабжение и инженерные системы под ключ",
     description:
-      "Электроснабжение, монтаж и обслуживание электроустановок под ключ в Минске и по всей Беларуси. Проект, допуск, акты и гарантия.",
+      "Электроснабжение, монтаж и обслуживание электроустановок под ключ в Минске и Минской области. Проект, допуск, акты и гарантия.",
     changefreq: "weekly",
     priority: "1.0",
   },
@@ -66,9 +66,9 @@ export const PAGES: PageSeo[] = [
   },
   {
     path: "/contacts",
-    title: "Контакты ФАЗА.БЕЛ — Минск, выезд по Беларуси",
+    title: "Контакты ФАЗА.БЕЛ — Минск и Минская область",
     description:
-      "Телефон +375 (29) 10-60-170, info@fazabel.by. Офис в Минске, работы по всей Беларуси. Пн–Пт 9:00–18:00, аварийный выезд по договору 24/7.",
+      "Телефон +375 (29) 10-60-170, info@fazabel.by. Работаем в Минске и Минской области. Пн–Пт 9:00–18:00, аварийный выезд по договору 24/7.",
     changefreq: "monthly",
     priority: "0.6",
   },
@@ -94,16 +94,13 @@ const organization = {
   image: `${SITE}/images/header.jpg`,
   logo: `${SITE}/favicon-48.png`,
   description:
-    "Инженерные системы и электроснабжение под ключ. Работаем по всей Беларуси.",
+    "Инженерные системы и электроснабжение под ключ. Работаем в Минске и Минской области.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Минск",
     addressCountry: "BY",
   },
-  areaServed: {
-    "@type": "Country",
-    name: "Беларусь",
-  },
+  areaServed: "Минск и Минская область",
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -122,7 +119,7 @@ export function jsonLd(path: string) {
       description: page.description,
       url: canonicalUrl(page.path),
       provider: { "@id": `${SITE}/#organization` },
-      areaServed: "Беларусь",
+      areaServed: "Минск и Минская область",
     });
   }
   return {

@@ -83,7 +83,7 @@ export function Hero() {
           className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-white/70"
         >
           <MapPin size={13} style={{ color: ORANGE }} />
-          <span>Работаем по всей Беларуси</span>
+          <span>Работаем в Минске и Минской области</span>
         </motion.div>
 
         <motion.div
