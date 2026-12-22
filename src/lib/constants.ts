@@ -274,6 +274,18 @@ export const WORK_PHOTOS = [
     alt: "Собранные электрические щиты",
     caption: "Электрические щиты",
   },
+  {
+    src: "/images/works/employee-hardhat.jpg",
+    alt: "Сотрудница компании в каске на объекте",
+    caption: "Сотрудница на объекте",
+    portrait: true,
+  },
+  {
+    src: "/images/works/lighting-install.jpg",
+    alt: "Монтаж кольцевых светильников",
+    caption: "Монтаж освещения",
+    portrait: true,
+  },
 ];
 
 export const OBJECTS = [

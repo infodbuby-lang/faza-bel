@@ -63,6 +63,20 @@ export default function AboutPage() {
           />
         </div>
       </section>
+      <section className="bg-[#f7f7f8] py-14">
+        <div className="mx-auto grid max-w-7xl gap-4 px-5 md:grid-cols-2">
+          <img
+            src="/images/works/employee-hardhat.jpg"
+            alt="Сотрудница компании в каске на объекте"
+            className="h-[520px] w-full rounded-lg bg-[#eceef1] object-contain"
+          />
+          <img
+            src="/images/works/lighting-install.jpg"
+            alt="Монтаж кольцевых светильников"
+            className="h-[520px] w-full rounded-lg bg-[#eceef1] object-contain"
+          />
+        </div>
+      </section>
     </>
   );
 }

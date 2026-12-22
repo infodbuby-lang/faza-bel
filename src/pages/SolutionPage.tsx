@@ -12,7 +12,7 @@ import { ORANGE, PAGE_PHOTOS, WORK_PHOTOS } from "@/lib/constants";
 
 const SOLUTION_PHOTOS: Record<string, string[]> = {
   "podklyuchit-elektrichestvo": ["facade-night.jpg", "facade-night-front.jpg", "panels.jpg"],
-  "elektrosnabzhenie-pod-klyuch": ["belexpo-lift.jpg", "cable-trays.jpg", "panels.jpg", "hall-lights.jpg"],
+  "elektrosnabzhenie-pod-klyuch": ["belexpo-lift.jpg", "employee-hardhat.jpg", "lighting-install.jpg", "panels.jpg"],
   "sdat-obekt-v-ekspluataciyu": ["panels.jpg", "facade-night.jpg", "facade-night-front.jpg"],
   "otvetstvennyj-za-elektrohozyajstvo": ["panels.jpg", "cable-trays.jpg"],
 };

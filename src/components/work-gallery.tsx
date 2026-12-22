@@ -17,7 +17,11 @@ export function WorkGallery({
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {photos.map((photo) => (
             <figure key={photo.src} className="overflow-hidden rounded-lg bg-[#f3f4f6]">
-              <img src={photo.src} alt={photo.alt} className="h-56 w-full object-cover" />
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                className={`h-80 w-full bg-[#eceef1] ${"portrait" in photo && photo.portrait ? "object-contain" : "object-cover object-top"}`}
+              />
               <figcaption className="px-3 py-2 text-[13px] text-[#5d6168]">{photo.caption}</figcaption>
             </figure>
           ))}

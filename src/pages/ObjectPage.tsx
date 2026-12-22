@@ -11,8 +11,8 @@ import { objectBySlug, serviceBySlug, solutionBySlug } from "@/content/catalog";
 import { ORANGE, PAGE_PHOTOS, WORK_PHOTOS } from "@/lib/constants";
 
 const OBJECT_PHOTOS: Record<string, string[]> = {
-  ofis: ["hall-lights.jpg", "hall-chandeliers.jpg", "cable-trays.jpg", "panels.jpg"],
-  magazin: ["hall-lights.jpg", "hall-chandeliers.jpg", "cable-trays.jpg", "panels.jpg"],
+  ofis: ["hall-lights.jpg", "hall-chandeliers.jpg", "lighting-install.jpg", "cable-trays.jpg"],
+  magazin: ["hall-lights.jpg", "hall-chandeliers.jpg", "lighting-install.jpg", "panels.jpg"],
   "sklad-proizvodstvo": ["cable-trays.jpg", "panels.jpg", "facade-night.jpg"],
   zastrojshchikam: ["facade-night.jpg", "facade-night-front.jpg", "belexpo-lift.jpg", "panels.jpg"],
 };

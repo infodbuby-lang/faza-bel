@@ -96,7 +96,7 @@ export default function ServicePage() {
           label="Монтаж"
           title="Как выглядят монтажные работы"
           photos={WORK_PHOTOS.filter((photo) =>
-            ["panels.jpg", "cable-trays.jpg", "belexpo-lift.jpg"].some((name) =>
+            ["panels.jpg", "cable-trays.jpg", "belexpo-lift.jpg", "employee-hardhat.jpg", "lighting-install.jpg"].some((name) =>
               photo.src.endsWith(name),
             ),
           )}
