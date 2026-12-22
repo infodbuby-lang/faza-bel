@@ -228,19 +228,6 @@ export default function ServicePage() {
         </div>
       </section>
 
-      <section className="bg-[#15171b] py-14 text-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-2">
-          <div>
-            <h2 className="font-display text-3xl font-extrabold">Оставить заявку</h2>
-            <p className="mt-3 text-[14px] text-white/65">
-              Инженер уточнит объект и подготовит расчёт.
-            </p>
-            <ContactDetails />
-          </div>
-          <ContactForm source={`Услуга: ${service.name}`} />
-        </div>
-      </section>
-
       <section className="bg-white py-12">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 md:flex-row md:justify-between">
           {prev ? (
@@ -269,6 +256,19 @@ export default function ServicePage() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="bg-[#15171b] py-14 text-white">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-2">
+          <div>
+            <h2 className="font-display text-3xl font-extrabold">Оставить заявку</h2>
+            <p className="mt-3 text-[14px] text-white/65">
+              Инженер уточнит объект и подготовит расчёт.
+            </p>
+            <ContactDetails />
+          </div>
+          <ContactForm source={`Услуга: ${service.name}`} />
         </div>
       </section>
     </>
