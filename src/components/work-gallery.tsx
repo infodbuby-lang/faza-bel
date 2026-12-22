@@ -14,9 +14,9 @@ export function WorkGallery({
     <section className="bg-white py-16">
       <div className="mx-auto max-w-7xl px-5">
         <SectionHead label={label} title={title} />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 flex gap-4 overflow-x-auto pb-2">
           {photos.map((photo) => (
-            <figure key={photo.src} className="overflow-hidden rounded-lg bg-[#f3f4f6]">
+            <figure key={photo.src} className="w-[280px] shrink-0 overflow-hidden rounded-lg bg-[#f3f4f6]">
               <img
                 src={photo.src}
                 alt={photo.alt}

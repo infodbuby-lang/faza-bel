@@ -13,17 +13,17 @@ export function StagePicker({ steps }: { steps: StageItem[] }) {
   const current = steps[active];
 
   return (
-    <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,280px)_1fr]">
-      <ol className="flex flex-col gap-2">
+    <div className="mt-8">
+      <ol className="flex gap-3 overflow-x-auto pb-2 lg:overflow-visible">
         {steps.map((step, index) => {
           const selected = index === active;
           return (
-            <li key={step.title}>
+            <li key={step.title} className="w-[240px] shrink-0 lg:w-auto lg:min-w-0 lg:flex-1 lg:shrink">
               <button
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setActive(index)}
-                className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left transition ${
+                className={`flex h-full w-full items-start gap-3 rounded-xl border px-4 py-3 text-left transition ${
                   selected
                     ? "border-[#f47a20] bg-white"
                     : "border-[#eceef1] bg-white hover:border-[#f47a20]"
@@ -41,7 +41,7 @@ export function StagePicker({ steps }: { steps: StageItem[] }) {
           );
         })}
       </ol>
-      <div className="rounded-xl bg-white p-6">
+      <div className="mt-4 rounded-xl bg-white p-6">
         <p className="text-[12px] font-bold" style={{ color: ORANGE }}>
           Этап {active + 1} из {steps.length}
         </p>
