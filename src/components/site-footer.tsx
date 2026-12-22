@@ -6,8 +6,9 @@ import { ORANGE } from "@/lib/constants";
 const LINKS = [
   { href: "/", label: "Главная" },
   { href: "/uslugi", label: "Услуги" },
-  { href: "/elektrosnabzhenie", label: "Электроснабжение" },
+  { href: "/resheniya", label: "Решения" },
   { href: "/vyzov-elektrika", label: "Вызов электрика" },
+  { href: "/o-kompanii", label: "О компании" },
   { href: "/predproekt", label: "Предпроект" },
   { href: "/konkurentnoe", label: "Конкурентное предложение" },
   { href: "/contacts", label: "Контакты" },

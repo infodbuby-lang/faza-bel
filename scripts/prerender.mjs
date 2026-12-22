@@ -46,6 +46,15 @@ try {
       /<link rel="canonical" href="[^"]*"\s*\/>/,
       `<link rel="canonical" href="${url}" />`,
     );
+    const og = [
+      `<meta property="og:type" content="website" />`,
+      `<meta property="og:title" content="${escapeHtml(page.title)}" />`,
+      `<meta property="og:description" content="${escapeHtml(page.description)}" />`,
+      `<meta property="og:url" content="${url}" />`,
+      `<meta property="og:image" content="https://fazabel.by/images/header.jpg" />`,
+      `<meta property="og:locale" content="ru_BY" />`,
+    ].join("\n    ");
+    html = html.replace("</head>", `    ${og}\n  </head>`);
     html = html.replace(
       "</head>",
       `    <script type="application/ld+json">${ld}</script>\n  </head>`,

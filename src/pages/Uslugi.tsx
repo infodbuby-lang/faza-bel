@@ -1,69 +1,72 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import { ElektroCycleSection } from "@/components/sections/elektro-cycle";
-import { SectionHead } from "@/components/section-head";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaBand } from "@/components/cta-band";
-import { IMG, ORANGE } from "@/lib/constants";
-import { UslugiTabs } from "./UslugiTabs";
+import { ProjectPath } from "@/components/project-path";
+import { SectionHead } from "@/components/section-head";
+import { SERVICES } from "@/content/catalog";
+import { ORANGE } from "@/lib/constants";
+
+const GROUPS = [
+  { title: "Подготовка", slugs: ["tehnicheskie-usloviya", "proekt-i-smeta", "akt-razgranicheniya"] },
+  { title: "Монтаж и проверка", slugs: ["postavka-i-montazh", "naladka-i-efi", "ispolnitelnaya-dokumentaciya"] },
+  { title: "Запуск и эксплуатация", slugs: ["vvod-v-ekspluataciyu", "tehnicheskoe-obsluzhivanie", "podgotovka-k-zime", "remont-i-modernizaciya"] },
+];
 
 export default function UslugiPage() {
   return (
     <>
-      <section className="page-hero relative overflow-hidden bg-[#15171b] py-16 text-white">
-        <img
-          src={IMG.substation}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
-        />
-        <div className="absolute inset-0 bg-linear-to-r from-[#0e1013] via-[#0e1013]/90 to-[#0e1013]/70" />
-        <div className="relative mx-auto max-w-7xl px-5">
-          <p
-            className="text-[11px] font-bold uppercase tracking-[0.2em]"
-            style={{ color: ORANGE }}
-          >
-            Полный спектр
-          </p>
-          <h1 className="mt-2 max-w-2xl font-display text-3xl font-extrabold tracking-tight md:text-5xl">
-            Полный спектр услуг по электроснабжению и электромонтажу
-          </h1>
-          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/60">
-            Семь этапов полного цикла — от проектирования до текущего ремонта.
-            Любой этап можно заказать отдельно или доверить нам весь процесс
-            целиком.
-          </p>
-        </div>
-      </section>
-
-      <section className="bg-white py-16">
+      <section className="bg-[#15171b] py-12 text-white md:py-16">
         <div className="mx-auto max-w-7xl px-5">
-          <UslugiTabs />
+          <Breadcrumbs items={[{ href: "/", label: "Главная" }, { label: "Услуги" }]} />
+          <h1 className="mt-5 max-w-3xl font-display text-3xl font-extrabold md:text-5xl">
+            Услуги по электроснабжению в Минске и Минской области
+          </h1>
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/65">
+            Этапы цикла можно заказать отдельно или связать в один путь: от
+            технических условий до обслуживания.
+          </p>
         </div>
       </section>
-
-      <ElektroCycleSection />
-
-      <section className="bg-[#f3f4f6] py-16">
-        <div className="mx-auto max-w-7xl px-5 text-center">
-          <SectionHead
-            label="Срочная задача"
-            title="Нужен разовый вызов электрика?"
-            text="Если нужен выезд инженера на дом или объект без заключения долгосрочного договора — смотрите отдельный раздел по вызову электрика."
-            center
-          />
+      <section className="bg-white py-14">
+        <div className="mx-auto max-w-7xl px-5">
+          <SectionHead label="Путь проекта" title="Семь шагов от условий до обслуживания" />
+          <ProjectPath />
+          {GROUPS.map((group) => (
+            <div key={group.title} className="mt-12">
+              <h2 className="font-display text-2xl font-extrabold">{group.title}</h2>
+              <div className="mt-4 grid gap-4 md:grid-cols-2">
+                {group.slugs.map((slug) => {
+                  const service = SERVICES.find((item) => item.slug === slug);
+                  if (!service) return null;
+                  return (
+                    <Link
+                      key={slug}
+                      to={service.path}
+                      className="rounded-xl border border-[#eceef1] p-5 transition hover:border-[#f47a20]"
+                    >
+                      <h3 className="font-bold">{service.name}</h3>
+                      <p className="mt-2 text-[14px] leading-relaxed text-[#5d6168]">
+                        {service.lead}
+                      </p>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
           <Link
             to="/vyzov-elektrika"
-            className="mx-auto mt-6 flex w-fit items-center gap-2 rounded-md px-7 py-3.5 text-sm font-semibold text-white transition hover:brightness-110"
+            className="mt-10 inline-flex rounded-md px-6 py-3 text-sm font-semibold text-white"
             style={{ background: ORANGE }}
           >
-            Вызов электрика <ArrowRight size={15} />
+            Разовый вызов электрика
           </Link>
         </div>
       </section>
-
       <CtaBand
-        label="Остались вопросы"
+        label="Расчёт"
         title="Рассчитаем стоимость под ваш объект"
-        text="Оставьте заявку — инженер уточнит задачу и подготовит коммерческое предложение."
+        text="Оставьте заявку — инженер уточнит задачу и подготовит расчёт."
       />
     </>
   );

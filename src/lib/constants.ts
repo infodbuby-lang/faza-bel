@@ -28,29 +28,51 @@ export type NavItem = {
 };
 
 export const NAV: NavItem[] = [
-  { label: "Главная", href: "/" },
   {
     label: "Услуги",
     href: "/uslugi",
     dropdown: [
-      { label: "Весь спектр услуг", href: "/uslugi" },
-      { label: "Электроснабжение", href: "/elektrosnabzhenie" },
+      { label: "Все услуги", href: "/uslugi" },
+      { label: "Технические условия", href: "/uslugi/tehnicheskie-usloviya" },
+      { label: "Проект и смета", href: "/uslugi/proekt-i-smeta" },
+      { label: "Монтаж", href: "/uslugi/postavka-i-montazh" },
+      { label: "Наладка и ЭФИ", href: "/uslugi/naladka-i-efi" },
+      { label: "Ввод в эксплуатацию", href: "/uslugi/vvod-v-ekspluataciyu" },
     ],
   },
-  { label: "Вызов электрика", href: "/vyzov-elektrika" },
-  { label: "Предпроект", href: "/predproekt" },
-  { label: "Конкурентное предложение", href: "/konkurentnoe" },
+  {
+    label: "Решения",
+    href: "/resheniya",
+    dropdown: [
+      { label: "Все решения", href: "/resheniya" },
+      { label: "Подключить электричество", href: "/resheniya/podklyuchit-elektrichestvo" },
+      { label: "Электроснабжение под ключ", href: "/resheniya/elektrosnabzhenie-pod-klyuch" },
+    ],
+  },
+  { label: "О компании", href: "/o-kompanii" },
   { label: "Контакты", href: "/contacts" },
 ];
 
-export const USLUGI_FAMILY = ["/uslugi", "/elektrosnabzhenie"];
+export const USLUGI_FAMILY = [
+  "/uslugi",
+  "/uslugi/tehnicheskie-usloviya",
+  "/uslugi/proekt-i-smeta",
+  "/uslugi/akt-razgranicheniya",
+  "/uslugi/postavka-i-montazh",
+  "/uslugi/naladka-i-efi",
+  "/uslugi/ispolnitelnaya-dokumentaciya",
+  "/uslugi/vvod-v-ekspluataciyu",
+  "/uslugi/tehnicheskoe-obsluzhivanie",
+  "/uslugi/podgotovka-k-zime",
+  "/uslugi/remont-i-modernizaciya",
+];
 
 export const SUBNAV = [
-  "Технические условия",
-  "Проект и смета",
-  "Поставка и монтаж",
-  "Ввод в эксплуатацию",
-  "Техническое обслуживание",
+  { label: "Технические условия", href: "/uslugi/tehnicheskie-usloviya" },
+  { label: "Проект и смета", href: "/uslugi/proekt-i-smeta" },
+  { label: "Поставка и монтаж", href: "/uslugi/postavka-i-montazh" },
+  { label: "Ввод в эксплуатацию", href: "/uslugi/vvod-v-ekspluataciyu" },
+  { label: "Техническое обслуживание", href: "/uslugi/tehnicheskoe-obsluzhivanie" },
 ];
 
 export type WhyItem = {

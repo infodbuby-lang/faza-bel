@@ -1,5 +1,4 @@
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
-import { SectionHead } from "@/components/section-head";
 import { ContactForm } from "@/components/contact-form";
 import { ORANGE } from "@/lib/constants";
 
@@ -8,12 +7,15 @@ export default function ContactsPage() {
     <section id="contact" className="contacts-screen bg-[#15171b] py-8 text-white md:py-6">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2">
         <div>
-          <SectionHead
-            label="Свяжитесь с нами"
-            title="Обсудим ваш объект"
-            text="Оставьте заявку — инженер свяжется с вами, уточнит задачу и подготовит расчёт стоимости работ."
-            dark
-          />
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: ORANGE }}>
+            Свяжитесь с нами
+          </p>
+          <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight md:text-4xl">
+            Контакты ФАЗА.БЕЛ в Минске
+          </h1>
+          <p className="mt-3 text-[15px] leading-relaxed text-white/60">
+            Оставьте заявку — инженер свяжется с вами, уточнит задачу и подготовит расчёт стоимости работ.
+          </p>
           <div className="contacts-list mt-10 flex flex-col gap-5">
             <a
               href="tel:+375291060170"

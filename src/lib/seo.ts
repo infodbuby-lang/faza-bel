@@ -1,5 +1,7 @@
+import { HOME_FAQ, SERVICES, SOLUTIONS } from "@/content/catalog";
+
 export const SITE = "https://fazabel.by";
-export const UPDATED = "2026-12-20";
+export const UPDATED = "2026-12-22";
 
 export type PageSeo = {
   path: string;
@@ -8,43 +10,70 @@ export type PageSeo = {
   changefreq: "weekly" | "monthly";
   priority: string;
   service?: string;
+  faq?: { q: string; a: string }[];
+  crumbs?: { name: string; path: string }[];
 };
 
-export const PAGES: PageSeo[] = [
+const staticPages: PageSeo[] = [
   {
     path: "/",
-    title: "ФАЗА.БЕЛ — электроснабжение и инженерные системы под ключ",
+    title: "Электроснабжение под ключ в Минске — ФАЗА.БЕЛ",
     description:
-      "Электроснабжение, монтаж и обслуживание электроустановок под ключ в Минске и Минской области. Проект, допуск, акты и гарантия.",
+      "Электроснабжение под ключ в Минске и Минской области: технические условия, проект, монтаж, допуск и обслуживание.",
     changefreq: "weekly",
     priority: "1.0",
+    faq: HOME_FAQ,
+    crumbs: [{ name: "Главная", path: "/" }],
   },
   {
     path: "/uslugi",
-    title: "Услуги по электроснабжению и электромонтажу — ФАЗА.БЕЛ",
+    title: "Услуги по электроснабжению в Минске — ФАЗА.БЕЛ",
     description:
-      "Семь этапов полного цикла: технические условия, проект и смета, монтаж, наладка, ввод в эксплуатацию, обслуживание и ремонт.",
+      "Услуги электроснабжения в Минске и Минской области: технические условия, проект, монтаж, ЭФИ, допуск и обслуживание.",
     changefreq: "monthly",
     priority: "0.9",
-    service: "Электроснабжение и электромонтаж под ключ",
+    service: "Услуги по электроснабжению",
+    crumbs: [
+      { name: "Главная", path: "/" },
+      { name: "Услуги", path: "/uslugi" },
+    ],
   },
   {
-    path: "/elektrosnabzhenie",
-    title: "Монтаж и обслуживание систем электроснабжения — ФАЗА.БЕЛ",
+    path: "/resheniya",
+    title: "Решения по электроснабжению в Минске",
     description:
-      "Электрощитовые, силовые и осветительные сети, ответственный за электрохозяйство. Работы по ПУЭ и ТКП с разрешительной документацией.",
+      "Решения для объектов в Минске и Минской области: подключить электричество или пройти электроснабжение под ключ.",
     changefreq: "monthly",
-    priority: "0.9",
-    service: "Монтаж и обслуживание систем электроснабжения",
+    priority: "0.8",
+    crumbs: [
+      { name: "Главная", path: "/" },
+      { name: "Решения", path: "/resheniya" },
+    ],
   },
   {
     path: "/vyzov-elektrika",
-    title: "Вызов электрика в Минске и Минской области — ФАЗА.БЕЛ",
+    title: "Вызов электрика в Минске и Минской области",
     description:
       "Выезд электрика в квартиры, дома, офисы и жилые комплексы. Диагностика, устранение неисправности на месте и акт выполненных работ.",
     changefreq: "monthly",
     priority: "0.8",
     service: "Вызов электрика",
+    crumbs: [
+      { name: "Главная", path: "/" },
+      { name: "Вызов электрика", path: "/vyzov-elektrika" },
+    ],
+  },
+  {
+    path: "/o-kompanii",
+    title: "О компании ФАЗА.БЕЛ — Минск и область",
+    description:
+      "ФАЗА.БЕЛ: электроснабжение и электромонтаж в Минске и Минской области. Официально, с 2021 года, с гарантией на работы.",
+    changefreq: "monthly",
+    priority: "0.6",
+    crumbs: [
+      { name: "Главная", path: "/" },
+      { name: "О компании", path: "/o-kompanii" },
+    ],
   },
   {
     path: "/predproekt",
@@ -54,15 +83,23 @@ export const PAGES: PageSeo[] = [
     changefreq: "monthly",
     priority: "0.7",
     service: "Предпроектное обследование",
+    crumbs: [
+      { name: "Главная", path: "/" },
+      { name: "Предпроект", path: "/predproekt" },
+    ],
   },
   {
     path: "/konkurentnoe",
-    title: "Конкурентное предложение на электромонтаж — ФАЗА.БЕЛ",
+    title: "Конкурентное предложение на электромонтаж",
     description:
       "Пришлите коммерческое предложение другого подрядчика. Сравним решение и подготовим прозрачную цену без потери качества и легальности.",
     changefreq: "monthly",
     priority: "0.7",
     service: "Конкурентное предложение на электромонтаж",
+    crumbs: [
+      { name: "Главная", path: "/" },
+      { name: "Конкурентное предложение", path: "/konkurentnoe" },
+    ],
   },
   {
     path: "/contacts",
@@ -71,7 +108,43 @@ export const PAGES: PageSeo[] = [
       "Телефон +375 (29) 10-60-170, info@fazabel.by. Работаем в Минске и Минской области. Пн–Пт 9:00–18:00, аварийный выезд по договору 24/7.",
     changefreq: "monthly",
     priority: "0.6",
+    crumbs: [
+      { name: "Главная", path: "/" },
+      { name: "Контакты", path: "/contacts" },
+    ],
   },
+];
+
+export const PAGES: PageSeo[] = [
+  ...staticPages,
+  ...SERVICES.map((service) => ({
+    path: service.path,
+    title: service.title,
+    description: service.description,
+    changefreq: "monthly" as const,
+    priority: "0.8",
+    service: service.name,
+    faq: service.faq,
+    crumbs: [
+      { name: "Главная", path: "/" },
+      { name: "Услуги", path: "/uslugi" },
+      { name: service.name, path: service.path },
+    ],
+  })),
+  ...SOLUTIONS.map((solution) => ({
+    path: solution.path,
+    title: solution.title,
+    description: solution.description,
+    changefreq: "monthly" as const,
+    priority: "0.8",
+    service: solution.name,
+    faq: solution.faq,
+    crumbs: [
+      { name: "Главная", path: "/" },
+      { name: "Решения", path: "/resheniya" },
+      { name: solution.name, path: solution.path },
+    ],
+  })),
 ];
 
 export function canonicalUrl(path: string) {
@@ -120,6 +193,27 @@ export function jsonLd(path: string) {
       url: canonicalUrl(page.path),
       provider: { "@id": `${SITE}/#organization` },
       areaServed: "Минск и Минская область",
+    });
+  }
+  if (page.faq?.length) {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: page.faq.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    });
+  }
+  if (page.crumbs?.length) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: page.crumbs.map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: canonicalUrl(crumb.path),
+      })),
     });
   }
   return {

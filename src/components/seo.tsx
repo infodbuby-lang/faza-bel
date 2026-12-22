@@ -40,6 +40,18 @@ export function Seo({ pathname }: { pathname: string }) {
     upsertMeta("description", page.description);
     upsertCanonical(canonicalUrl(page.path));
     upsertJsonLd(jsonLd(page.path));
+    const upsertOg = (property: string, content: string) => {
+      let tag = document.querySelector(`meta[property="${property}"]`);
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute("property", property);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute("content", content);
+    };
+    upsertOg("og:title", page.title);
+    upsertOg("og:description", page.description);
+    upsertOg("og:url", canonicalUrl(page.path));
   }, [page]);
 
   return null;

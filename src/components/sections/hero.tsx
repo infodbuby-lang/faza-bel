@@ -97,8 +97,7 @@ export function Hero() {
           style={{ borderColor: ORANGE }}
         >
           <h1 className="hero-title max-w-3xl font-display text-[clamp(1.35rem,4.2vw,3.25rem)] font-extrabold leading-[1.12] tracking-tight">
-            Электроснабжение объекта: легальность работ и безопасность
-            эксплуатации
+            Электроснабжение под ключ в Минске и Минской области
           </h1>
         </motion.div>
 

@@ -13,7 +13,6 @@ export function SiteHeader() {
   const navigate = useNavigate();
 
   const close = () => setOpen(false);
-  const goSubnav = () => navigate("/elektrosnabzhenie");
 
   return (
     <header
@@ -44,7 +43,8 @@ export function SiteHeader() {
           {NAV.map((item) => {
             const isActive =
               item.href === pathname ||
-              (item.dropdown && USLUGI_FAMILY.includes(pathname));
+              pathname.startsWith(`${item.href}/`) ||
+              (item.label === "Услуги" && USLUGI_FAMILY.includes(pathname));
             return (
               <div key={item.label} className="group relative">
                 <Link
@@ -81,11 +81,11 @@ export function SiteHeader() {
         </nav>
         <div className="flex shrink-0 items-center gap-3">
           <Link
-            to="/contacts"
+            to="/vyzov-elektrika"
             className="hidden items-center whitespace-nowrap rounded-md px-4 py-2 text-[12px] font-semibold text-white transition hover:brightness-110 md:flex"
             style={{ background: ORANGE }}
           >
-            Заказать звонок
+            Вызов электрика
           </Link>
           <button
             className="xl:hidden"
@@ -100,12 +100,12 @@ export function SiteHeader() {
       <div className="header-sub hidden border-t border-white/10 md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-x-4 px-5 py-2.5 text-[10px] uppercase tracking-[0.08em] text-white/70 lg:gap-x-7">
           {SUBNAV.map((s, idx) => (
-            <div key={s} className="flex items-center gap-x-4 lg:gap-x-7">
+            <div key={s.href} className="flex items-center gap-x-4 lg:gap-x-7">
               <button
-                onClick={goSubnav}
+                onClick={() => navigate(s.href)}
                 className="cursor-pointer transition hover:text-[#f47a20]"
               >
-                {s}
+                {s.label}
               </button>
               {idx < SUBNAV.length - 1 && (
                 <ChevronRight
@@ -155,12 +155,12 @@ export function SiteHeader() {
                 </div>
               ))}
               <Link
-                to="/contacts"
+                to="/vyzov-elektrika"
                 onClick={close}
                 className="mt-2 rounded-md px-4 py-2 text-center font-semibold"
                 style={{ background: ORANGE }}
               >
-                Заказать звонок
+                Вызов электрика
               </Link>
             </div>
           </motion.div>

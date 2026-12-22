@@ -2,6 +2,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/elektrosnabzhenie",
+      "destination": "/resheniya/elektrosnabzhenie-pod-klyuch",
+      "statusCode": 301
+    },
+    {
       "source": "/index.html",
       "has": [{ "type": "host", "value": "fazabel.by" }],
       "destination": "https://fazabel.by/",
