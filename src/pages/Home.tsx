@@ -7,6 +7,7 @@ import { FaqList } from "@/components/faq-list";
 import { ProjectPath } from "@/components/project-path";
 import { SectionHead } from "@/components/section-head";
 import { ContactForm } from "@/components/contact-form";
+import { WorkGallery } from "@/components/work-gallery";
 import { ARTICLES, HOME_FAQ, OBJECTS as OBJECT_PAGES, SERVICES, SOLUTIONS } from "@/content/catalog";
 
 export default function HomePage() {
@@ -74,6 +75,7 @@ export default function HomePage() {
       </section>
       <WhyUs />
       <Objects />
+      <WorkGallery />
       <section className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-5">
           <SectionHead label="Блог" title="Коротко о документах и порядке работ" />

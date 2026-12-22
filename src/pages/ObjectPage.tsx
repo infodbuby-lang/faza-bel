@@ -5,8 +5,16 @@ import { ContactForm } from "@/components/contact-form";
 import { FaqList } from "@/components/faq-list";
 import { SectionHead } from "@/components/section-head";
 import { ObjectScheme } from "@/components/object-scheme";
+import { WorkGallery } from "@/components/work-gallery";
 import { objectBySlug, serviceBySlug, solutionBySlug } from "@/content/catalog";
-import { ORANGE } from "@/lib/constants";
+import { ORANGE, WORK_PHOTOS } from "@/lib/constants";
+
+const OBJECT_PHOTOS: Record<string, string[]> = {
+  ofis: ["hall-lights.jpg", "hall-chandeliers.jpg", "cable-trays.jpg", "panels.jpg"],
+  magazin: ["hall-lights.jpg", "hall-chandeliers.jpg", "cable-trays.jpg", "panels.jpg"],
+  "sklad-proizvodstvo": ["cable-trays.jpg", "panels.jpg", "facade-night.jpg"],
+  zastrojshchikam: ["facade-night.jpg", "facade-night-front.jpg", "belexpo-lift.jpg", "panels.jpg"],
+};
 
 export default function ObjectPage() {
   const { slug = "" } = useParams();
@@ -67,6 +75,15 @@ export default function ObjectPage() {
           </ul>
         </div>
       </section>
+      {OBJECT_PHOTOS[item.slug] && (
+        <WorkGallery
+          label="Работы"
+          title="Фото с объектов"
+          photos={WORK_PHOTOS.filter((photo) =>
+            OBJECT_PHOTOS[item.slug].some((name) => photo.src.endsWith(name)),
+          )}
+        />
+      )}
       <section className="bg-[#f7f7f8] py-14">
         <div className="mx-auto max-w-7xl px-5">
           <SectionHead label="Вопросы" title="Частые вопросы" />

@@ -161,6 +161,44 @@ export const STEPS = [
   },
 ];
 
+export const WORK_PHOTOS = [
+  {
+    src: "/images/works/belexpo-lift.jpg",
+    alt: "Монтажные работы у фасада BELEXPO",
+    caption: "Работы у фасада BELEXPO",
+  },
+  {
+    src: "/images/works/facade-night.jpg",
+    alt: "Ночная подсветка фасада здания",
+    caption: "Подсветка фасада",
+  },
+  {
+    src: "/images/works/facade-night-front.jpg",
+    alt: "Подсвеченный фасад здания ночью",
+    caption: "Фасадное освещение",
+  },
+  {
+    src: "/images/works/hall-lights.jpg",
+    alt: "Освещение потолка в большом зале",
+    caption: "Освещение зала",
+  },
+  {
+    src: "/images/works/hall-chandeliers.jpg",
+    alt: "Светильники и подсветка в интерьере",
+    caption: "Интерьерное освещение",
+  },
+  {
+    src: "/images/works/cable-trays.jpg",
+    alt: "Кабельные трассы и светильники на потолке",
+    caption: "Кабельные трассы и освещение",
+  },
+  {
+    src: "/images/works/panels.jpg",
+    alt: "Собранные электрические щиты",
+    caption: "Электрические щиты",
+  },
+];
+
 export const OBJECTS = [
   {
     title: "Национальный музей истории Беларуси",

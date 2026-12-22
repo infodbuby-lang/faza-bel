@@ -18,7 +18,8 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="bg-white py-14">
-        <div className="mx-auto max-w-3xl px-5">
+        <div className="mx-auto grid max-w-7xl items-start gap-10 px-5 lg:grid-cols-2">
+          <div>
           <SectionHead label="Компания" title="Кто выполняет работы" />
           <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-[#3d4248]">
             <p>
@@ -53,6 +54,12 @@ export default function AboutPage() {
           <Link to="/contacts" className="mt-8 inline-block font-semibold text-[#f47a20]">
             Перейти к контактам
           </Link>
+          </div>
+          <img
+            src="/images/works/belexpo-lift.jpg"
+            alt="Монтажные работы у фасада BELEXPO"
+            className="h-full max-h-[560px] w-full rounded-lg object-cover"
+          />
         </div>
       </section>
     </>

@@ -4,8 +4,9 @@ import { ContactDetails } from "@/components/contact-details";
 import { ContactForm } from "@/components/contact-form";
 import { FaqList } from "@/components/faq-list";
 import { SectionHead } from "@/components/section-head";
+import { WorkGallery } from "@/components/work-gallery";
 import { serviceBySlug, SERVICES } from "@/content/catalog";
-import { ORANGE } from "@/lib/constants";
+import { ORANGE, WORK_PHOTOS } from "@/lib/constants";
 
 export default function ServicePage() {
   const { slug = "" } = useParams();
@@ -82,6 +83,25 @@ export default function ServicePage() {
           ))}
         </div>
       </section>
+
+      {service.slug === "postavka-i-montazh" && (
+        <WorkGallery
+          label="Монтаж"
+          title="Как выглядят монтажные работы"
+          photos={WORK_PHOTOS.filter((photo) =>
+            ["panels.jpg", "cable-trays.jpg", "belexpo-lift.jpg"].some((name) =>
+              photo.src.endsWith(name),
+            ),
+          )}
+        />
+      )}
+      {service.slug === "naladka-i-efi" && (
+        <WorkGallery
+          label="Проверка"
+          title="Щиты после монтажа"
+          photos={WORK_PHOTOS.filter((photo) => photo.src.endsWith("panels.jpg"))}
+        />
+      )}
 
       <section className="bg-[#f7f7f8] py-14">
         <div className="mx-auto max-w-7xl px-5">

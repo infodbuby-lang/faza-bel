@@ -1,0 +1,28 @@
+import { WORK_PHOTOS } from "@/lib/constants";
+import { SectionHead } from "@/components/section-head";
+
+export function WorkGallery({
+  photos = WORK_PHOTOS,
+  title = "Фото с объектов",
+  label = "Работы",
+}: {
+  photos?: typeof WORK_PHOTOS;
+  title?: string;
+  label?: string;
+}) {
+  return (
+    <section className="bg-white py-16">
+      <div className="mx-auto max-w-7xl px-5">
+        <SectionHead label={label} title={title} />
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {photos.map((photo) => (
+            <figure key={photo.src} className="overflow-hidden rounded-lg bg-[#f3f4f6]">
+              <img src={photo.src} alt={photo.alt} className="h-56 w-full object-cover" />
+              <figcaption className="px-3 py-2 text-[13px] text-[#5d6168]">{photo.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
