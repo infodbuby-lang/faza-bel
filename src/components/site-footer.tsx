@@ -7,6 +7,8 @@ const LINKS = [
   { href: "/", label: "Главная" },
   { href: "/uslugi", label: "Услуги" },
   { href: "/resheniya", label: "Решения" },
+  { href: "/obekty", label: "Объекты" },
+  { href: "/blog", label: "Блог" },
   { href: "/vyzov-elektrika", label: "Вызов электрика" },
   { href: "/o-kompanii", label: "О компании" },
   { href: "/predproekt", label: "Предпроект" },

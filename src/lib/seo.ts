@@ -1,4 +1,4 @@
-import { HOME_FAQ, SERVICES, SOLUTIONS } from "@/content/catalog";
+import { ARTICLES, HOME_FAQ, OBJECTS, SERVICES, SOLUTIONS } from "@/content/catalog";
 
 export const SITE = "https://fazabel.by";
 export const UPDATED = "2026-12-22";
@@ -12,6 +12,7 @@ export type PageSeo = {
   service?: string;
   faq?: { q: string; a: string }[];
   crumbs?: { name: string; path: string }[];
+  article?: boolean;
 };
 
 const staticPages: PageSeo[] = [
@@ -42,12 +43,36 @@ const staticPages: PageSeo[] = [
     path: "/resheniya",
     title: "Решения по электроснабжению в Минске",
     description:
-      "Решения для объектов в Минске и Минской области: подключить электричество или пройти электроснабжение под ключ.",
+      "Решения для объектов в Минске и Минской области: подключение, полный цикл, сдача и обслуживание электроустановки.",
     changefreq: "monthly",
     priority: "0.8",
     crumbs: [
       { name: "Главная", path: "/" },
       { name: "Решения", path: "/resheniya" },
+    ],
+  },
+  {
+    path: "/obekty",
+    title: "Электроснабжение объектов в Минске",
+    description:
+      "Электроснабжение частного дома, офиса, магазина, склада и объектов застройщика в Минске и Минской области.",
+    changefreq: "monthly",
+    priority: "0.8",
+    crumbs: [
+      { name: "Главная", path: "/" },
+      { name: "Объекты", path: "/obekty" },
+    ],
+  },
+  {
+    path: "/blog",
+    title: "Блог об электроснабжении — ФАЗА.БЕЛ",
+    description:
+      "Статьи об электроснабжении в Минске и Минской области: технические условия, ЭФИ, допуск, обслуживание и стоимость.",
+    changefreq: "monthly",
+    priority: "0.7",
+    crumbs: [
+      { name: "Главная", path: "/" },
+      { name: "Блог", path: "/blog" },
     ],
   },
   {
@@ -145,6 +170,34 @@ export const PAGES: PageSeo[] = [
       { name: solution.name, path: solution.path },
     ],
   })),
+  ...OBJECTS.map((item) => ({
+    path: item.path,
+    title: item.title,
+    description: item.description,
+    changefreq: "monthly" as const,
+    priority: "0.7",
+    service: item.name,
+    faq: item.faq,
+    crumbs: [
+      { name: "Главная", path: "/" },
+      { name: "Объекты", path: "/obekty" },
+      { name: item.name, path: item.path },
+    ],
+  })),
+  ...ARTICLES.map((item) => ({
+    path: item.path,
+    title: item.title,
+    description: item.description,
+    changefreq: "monthly" as const,
+    priority: "0.6",
+    faq: item.faq,
+    article: true,
+    crumbs: [
+      { name: "Главная", path: "/" },
+      { name: "Блог", path: "/blog" },
+      { name: item.h1, path: item.path },
+    ],
+  })),
 ];
 
 export function canonicalUrl(path: string) {
@@ -185,6 +238,18 @@ const organization = {
 export function jsonLd(path: string) {
   const page = pageByPath(path);
   const graph: Record<string, unknown>[] = [organization];
+  if (page.article) {
+    graph.push({
+      "@type": "Article",
+      headline: page.title,
+      description: page.description,
+      dateModified: UPDATED,
+      inLanguage: "ru",
+      mainEntityOfPage: canonicalUrl(page.path),
+      author: { "@id": `${SITE}/#organization` },
+      publisher: { "@id": `${SITE}/#organization` },
+    });
+  }
   if (page.service) {
     graph.push({
       "@type": "Service",

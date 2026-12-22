@@ -1,5 +1,7 @@
 import servicesJson from "./services.json";
 import solutionsJson from "./solutions.json";
+import objectsJson from "./objects.json";
+import articlesJson from "./articles.json";
 
 export type FaqItem = { q: string; a: string };
 export type TextBlock = { title: string; text: string };
@@ -42,8 +44,39 @@ export type SolutionContent = {
   faq: FaqItem[];
 };
 
+export type ObjectContent = {
+  slug: string;
+  path: string;
+  name: string;
+  h1: string;
+  title: string;
+  description: string;
+  key: string;
+  lead: string;
+  services: string[];
+  solutions: string[];
+  sections: CopySection[];
+  faq: FaqItem[];
+};
+
+export type ArticleContent = {
+  slug: string;
+  path: string;
+  h1: string;
+  title: string;
+  description: string;
+  key: string;
+  lead: string;
+  service: string;
+  solution: string;
+  sections: CopySection[];
+  faq: FaqItem[];
+};
+
 export const SERVICES = servicesJson as ServiceContent[];
 export const SOLUTIONS = solutionsJson as SolutionContent[];
+export const OBJECTS = objectsJson as ObjectContent[];
+export const ARTICLES = articlesJson as ArticleContent[];
 
 export function serviceBySlug(slug: string) {
   return SERVICES.find((item) => item.slug === slug);
@@ -51,6 +84,14 @@ export function serviceBySlug(slug: string) {
 
 export function solutionBySlug(slug: string) {
   return SOLUTIONS.find((item) => item.slug === slug);
+}
+
+export function objectBySlug(slug: string) {
+  return OBJECTS.find((item) => item.slug === slug);
+}
+
+export function articleBySlug(slug: string) {
+  return ARTICLES.find((item) => item.slug === slug);
 }
 
 export const HOME_FAQ: FaqItem[] = [

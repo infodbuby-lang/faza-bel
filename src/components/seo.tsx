@@ -49,6 +49,7 @@ export function Seo({ pathname }: { pathname: string }) {
       }
       tag.setAttribute("content", content);
     };
+    upsertOg("og:type", page.article ? "article" : "website");
     upsertOg("og:title", page.title);
     upsertOg("og:description", page.description);
     upsertOg("og:url", canonicalUrl(page.path));

@@ -8,6 +8,10 @@
 - [Проект и смета](https://fazabel.by/uslugi/proekt-i-smeta): проект электроснабжения и смета на электромонтаж.
 - [Подключить электричество](https://fazabel.by/resheniya/podklyuchit-elektrichestvo): путь от условий до ввода объекта.
 - [Электроснабжение под ключ](https://fazabel.by/resheniya/elektrosnabzhenie-pod-klyuch): полный цикл до обслуживания.
+- [Сдать объект в эксплуатацию](https://fazabel.by/resheniya/sdat-obekt-v-ekspluataciyu): измерения, документы и допуск.
+- [Ответственный за электрохозяйство](https://fazabel.by/resheniya/otvetstvennyj-za-elektrohozyajstvo): обслуживание действующей установки.
+- [Объекты](https://fazabel.by/obekty): электроснабжение дома, офиса, магазина, склада и объектов застройщика.
+- [Блог](https://fazabel.by/blog): разборы технических условий, ЭФИ, допуска, обслуживания и стоимости.
 - [Вызов электрика](https://fazabel.by/vyzov-elektrika): разовый выезд в Минске и Минской области.
 - [О компании](https://fazabel.by/o-kompanii): реквизиты и порядок работы.
 - [Контакты](https://fazabel.by/contacts): телефон, почта, Минск и форма заявки.

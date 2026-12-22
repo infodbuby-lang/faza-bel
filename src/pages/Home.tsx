@@ -7,7 +7,7 @@ import { FaqList } from "@/components/faq-list";
 import { ProjectPath } from "@/components/project-path";
 import { SectionHead } from "@/components/section-head";
 import { ContactForm } from "@/components/contact-form";
-import { HOME_FAQ, SERVICES, SOLUTIONS } from "@/content/catalog";
+import { ARTICLES, HOME_FAQ, OBJECTS as OBJECT_PAGES, SERVICES, SOLUTIONS } from "@/content/catalog";
 
 export default function HomePage() {
   return (
@@ -55,8 +55,38 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <section className="bg-[#f7f7f8] py-16">
+        <div className="mx-auto max-w-7xl px-5">
+          <SectionHead
+            label="Объекты"
+            title="Порядок работ зависит от типа объекта"
+            text="Дом, офис, магазин, склад и объект застройщика проходят электроснабжение по-разному."
+          />
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {OBJECT_PAGES.map((item) => (
+              <Link key={item.slug} to={item.path} className="rounded-xl bg-white p-5">
+                <h3 className="font-bold">{item.name}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-[#5d6168]">{item.lead}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
       <WhyUs />
       <Objects />
+      <section className="bg-white py-16">
+        <div className="mx-auto max-w-7xl px-5">
+          <SectionHead label="Блог" title="Коротко о документах и порядке работ" />
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {ARTICLES.map((item) => (
+              <Link key={item.slug} to={item.path} className="rounded-xl border border-[#eceef1] p-5">
+                <h3 className="font-bold">{item.h1}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-[#5d6168]">{item.lead}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-5">
           <SectionHead label="Вопросы" title="Коротко о порядке работ" />

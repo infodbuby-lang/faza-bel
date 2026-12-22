@@ -47,7 +47,7 @@ try {
       `<link rel="canonical" href="${url}" />`,
     );
     const og = [
-      `<meta property="og:type" content="website" />`,
+      `<meta property="og:type" content="${page.article ? "article" : "website"}" />`,
       `<meta property="og:title" content="${escapeHtml(page.title)}" />`,
       `<meta property="og:description" content="${escapeHtml(page.description)}" />`,
       `<meta property="og:url" content="${url}" />`,

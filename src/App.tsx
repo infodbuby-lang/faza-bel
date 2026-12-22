@@ -14,6 +14,10 @@ import ServicePage from "@/pages/ServicePage";
 import SolutionsHub from "@/pages/SolutionsHub";
 import SolutionPage from "@/pages/SolutionPage";
 import AboutPage from "@/pages/About";
+import ObjectsHub from "@/pages/ObjectsHub";
+import ObjectPage from "@/pages/ObjectPage";
+import BlogHub from "@/pages/BlogHub";
+import ArticlePage from "@/pages/ArticlePage";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -50,6 +54,10 @@ export function AppRoutes() {
           <Route path="/uslugi/:slug" element={<ServicePage />} />
           <Route path="/resheniya" element={<SolutionsHub />} />
           <Route path="/resheniya/:slug" element={<SolutionPage />} />
+          <Route path="/obekty" element={<ObjectsHub />} />
+          <Route path="/obekty/:slug" element={<ObjectPage />} />
+          <Route path="/blog" element={<BlogHub />} />
+          <Route path="/blog/:slug" element={<ArticlePage />} />
           <Route path="/vyzov-elektrika" element={<VyzovElektrikaPage />} />
           <Route path="/o-kompanii" element={<AboutPage />} />
           <Route path="/predproekt" element={<PredproektPage />} />
