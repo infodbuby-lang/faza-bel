@@ -116,13 +116,21 @@ try {
       /<meta name="twitter:description" content="[^"]*"\s*\/>/,
       `<meta name="twitter:description" content="${escapeHtml(page.description)}" />`,
     );
+    html = html.replace(
+      /<meta name="twitter:image" content="[^"]*"\s*\/>/,
+      `<meta name="twitter:image" content="${seo.OG_IMAGE}" />`,
+    );
     const og = [
       `<meta property="og:type" content="${page.article ? "article" : "website"}" />`,
       `<meta property="og:title" content="${escapeHtml(page.title)}" />`,
       `<meta property="og:description" content="${escapeHtml(page.description)}" />`,
       `<meta property="og:url" content="${url}" />`,
-      `<meta property="og:image" content="https://fazabel.by/images/header.jpg" />`,
+      `<meta property="og:image" content="${seo.OG_IMAGE}" />`,
+      `<meta property="og:image:width" content="1200" />`,
+      `<meta property="og:image:height" content="630" />`,
+      `<meta property="og:image:alt" content="${escapeHtml(seo.OG_IMAGE_ALT)}" />`,
       `<meta property="og:locale" content="ru_BY" />`,
+      `<meta name="twitter:image:alt" content="${escapeHtml(seo.OG_IMAGE_ALT)}" />`,
     ].join("\n    ");
     html = html.replace("</head>", `    ${og}\n  </head>`);
     html = html.replace(

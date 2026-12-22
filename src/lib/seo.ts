@@ -2,6 +2,9 @@ import { ARTICLES, HOME_FAQ, OBJECTS, SERVICES, SOLUTIONS } from "@/content/cata
 
 export const SITE = "https://fazabel.by";
 export const UPDATED = "2026-12-22";
+export const OG_IMAGE = `${SITE}/images/og-preview.jpg`;
+export const OG_IMAGE_ALT =
+  "ФАЗА.БЕЛ: электроснабжение под ключ в Минске и Минской области";
 
 export type PageSeo = {
   path: string;
@@ -18,9 +21,9 @@ export type PageSeo = {
 const staticPages: PageSeo[] = [
   {
     path: "/",
-    title: "Электроснабжение под ключ в Минске — ФАЗА.БЕЛ",
+    title: "Электроснабжение под ключ в Минске и Минской области — ФАЗА.БЕЛ",
     description:
-      "Электроснабжение под ключ в Минске и Минской области: технические условия, проект, монтаж, допуск и обслуживание.",
+      "Электроснабжение под ключ в Минске и Минской области: технические условия, проект, монтаж, допуск и обслуживание. Офис на пр. Победителей, 57.",
     changefreq: "weekly",
     priority: "1.0",
     faq: HOME_FAQ,
@@ -92,7 +95,7 @@ const staticPages: PageSeo[] = [
     path: "/o-kompanii",
     title: "О компании ФАЗА.БЕЛ — Минск и область",
     description:
-      "ФАЗА.БЕЛ: электроснабжение и электромонтаж в Минске и Минской области. Официально, с 2021 года, с гарантией на работы.",
+      "ФАЗА.БЕЛ: электроснабжение и электромонтаж в Минске и Минской области. Офис на пр. Победителей, 57. Официально, с гарантией на работы.",
     changefreq: "monthly",
     priority: "0.6",
     crumbs: [
@@ -130,7 +133,7 @@ const staticPages: PageSeo[] = [
     path: "/contacts",
     title: "Контакты ФАЗА.БЕЛ — Минск и Минская область",
     description:
-      "Телефон +375 (29) 10-60-170, info@fazabel.by. Работаем в Минске и Минской области. Пн–Пт 9:00–18:00, аварийный выезд по договору 24/7.",
+      "Телефон +375 (29) 10-60-170, info@fazabel.by. Адрес для клиентов: г. Минск, пр. Победителей 57, офис 8Н. Пн–Пт 9:00–18:00.",
     changefreq: "monthly",
     priority: "0.6",
     crumbs: [
@@ -220,10 +223,10 @@ const organization = {
   email: "info@fazabel.by",
   telephone: "+375291060170",
   sameAs: ["https://www.instagram.com/fazabel.by/", "https://t.me/Fazabel"],
-  image: `${SITE}/images/header.jpg`,
-  logo: `${SITE}/favicon-48.png`,
+  image: OG_IMAGE,
+  logo: `${SITE}/favicon-192.png`,
   description:
-    "Инженерные системы и электроснабжение под ключ. Работаем в Минске и Минской области.",
+    "Электроснабжение под ключ в Минске и Минской области: технические условия, проект, монтаж, допуск и обслуживание.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "пр. Победителей 57, офис 8Н",
