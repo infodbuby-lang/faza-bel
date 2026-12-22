@@ -223,6 +223,7 @@ const organization = {
     "Инженерные системы и электроснабжение под ключ. Работаем в Минске и Минской области.",
   address: {
     "@type": "PostalAddress",
+    streetAddress: "пр. Победителей 57, офис 8Н",
     addressLocality: "Минск",
     addressCountry: "BY",
   },

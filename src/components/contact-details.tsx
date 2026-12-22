@@ -1,8 +1,5 @@
 import { Mail, MapPin, Phone, Send } from "lucide-react";
-import { ORANGE } from "@/lib/constants";
-
-const ADDRESS =
-  "222210, Республика Беларусь, Особая экономическая зона Китайско-Белорусский индустриальный парк «Великий камень».";
+import { CLIENT_ADDRESS, ORANGE } from "@/lib/constants";
 
 export function ContactDetails({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const text = tone === "dark" ? "text-white/80" : "text-[#3d4248]";
@@ -27,7 +24,7 @@ export function ContactDetails({ tone = "dark" }: { tone?: "dark" | "light" }) {
         <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-md ${chip}`}>
           <MapPin size={16} style={{ color: ORANGE }} />
         </span>
-        <span>{ADDRESS}</span>
+        <span>{CLIENT_ADDRESS}</span>
       </p>
       <div className="flex flex-wrap gap-2">
         <a

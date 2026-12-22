@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SectionHead } from "@/components/section-head";
+import { CLIENT_ADDRESS } from "@/lib/constants";
 
 export default function AboutPage() {
   return (
@@ -41,7 +42,7 @@ export default function AboutPage() {
               <a href="mailto:info@fazabel.by" className="font-semibold text-[#f47a20]">
                 info@fazabel.by
               </a>
-              . Офисный график —
+              . Адрес для клиентов: {CLIENT_ADDRESS}. Офисный график —
               понедельник–пятница, 9:00–18:00. Аварийный выезд возможен по договору
               обслуживания.
             </p>

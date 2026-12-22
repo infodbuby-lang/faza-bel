@@ -1,6 +1,8 @@
 import type { LucideIcon } from "lucide-react";
 import { ShieldCheck, Layers, Smartphone, Headset } from "lucide-react";
 
+export const CLIENT_ADDRESS = "г. Минск, пр. Победителей 57, офис 8Н";
+
 export const ORANGE = "#f47a20";
 export const PURPLE = "#6155F5";
 export const DARK = "#15171b";

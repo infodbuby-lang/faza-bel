@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { Logo } from "@/components/logo";
-import { ORANGE } from "@/lib/constants";
+import { CLIENT_ADDRESS, ORANGE } from "@/lib/constants";
 
 const LINKS = [
   { href: "/", label: "Главная" },
@@ -69,8 +69,7 @@ export function SiteFooter() {
               </a>
             </li>
             <li className="flex items-center gap-3">
-              <MapPin size={15} style={{ color: ORANGE }} /> Республика
-              Беларусь, г. Минск
+              <MapPin size={15} style={{ color: ORANGE }} /> {CLIENT_ADDRESS}
             </li>
           </ul>
         </div>
