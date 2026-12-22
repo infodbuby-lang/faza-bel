@@ -38,6 +38,11 @@ export function Seo({ pathname }: { pathname: string }) {
   useEffect(() => {
     document.title = page.title;
     upsertMeta("description", page.description);
+    upsertMeta("robots", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
+    upsertMeta("twitter:card", "summary_large_image");
+    upsertMeta("twitter:title", page.title);
+    upsertMeta("twitter:description", page.description);
+    upsertMeta("twitter:image", "https://fazabel.by/images/header.jpg");
     upsertCanonical(canonicalUrl(page.path));
     upsertJsonLd(jsonLd(page.path));
     const upsertOg = (property: string, content: string) => {
@@ -53,6 +58,9 @@ export function Seo({ pathname }: { pathname: string }) {
     upsertOg("og:title", page.title);
     upsertOg("og:description", page.description);
     upsertOg("og:url", canonicalUrl(page.path));
+    upsertOg("og:site_name", "ФАЗА.БЕЛ");
+    upsertOg("og:image", "https://fazabel.by/images/header.jpg");
+    upsertOg("og:locale", "ru_BY");
   }, [page]);
 
   return null;

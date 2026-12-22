@@ -8,10 +8,11 @@ import { useEffect, useRef, useState } from "react";
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [n, setN] = useState(0);
+  const [n, setN] = useState(value);
   const [started, setStarted] = useState(false);
 
   useEffect(() => {
+    setN(0);
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(

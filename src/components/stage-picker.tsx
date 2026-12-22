@@ -32,7 +32,10 @@ export function StagePicker({ steps }: { steps: StageItem[] }) {
                 <span className="text-[12px] font-bold" style={{ color: ORANGE }}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="text-[14px] font-bold text-[#15171b]">{step.title}</span>
+                <span>
+                  <span className="block text-[14px] font-bold text-[#15171b]">{step.title}</span>
+                  <span className="mt-1 block text-[13px] leading-snug text-[#5d6168]">{step.text}</span>
+                </span>
               </button>
             </li>
           );
@@ -67,13 +70,6 @@ export function StagePicker({ steps }: { steps: StageItem[] }) {
           >
             Дальше
           </button>
-        </div>
-        <div className="sr-only">
-          {steps.map((step) => (
-            <p key={step.title}>
-              {step.title}. {step.text}
-            </p>
-          ))}
         </div>
       </div>
     </div>

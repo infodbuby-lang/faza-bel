@@ -118,6 +118,7 @@ export function Process({
   const current = steps[active];
 
   return (
+    <>
     <section
       ref={sectionRef}
       className={`relative ${className}`}
@@ -129,7 +130,6 @@ export function Process({
             label={label}
             title={title}
             text={text || "Прокрутите страницу, чтобы перейти к следующему шагу."}
-            textClassName="hidden lg:block"
             titleClassName="max-lg:text-2xl"
           />
 
@@ -183,13 +183,16 @@ export function Process({
                         >
                           {step.n}
                         </span>
-                        <span className="hidden lg:block">
+                        <span className="hidden min-w-[9rem] lg:block">
                           <span className="block text-[14px] font-bold text-[#15171b]">
                             {step.title}
                           </span>
                           <span className="mt-1 block text-[13px] leading-snug text-[#5d6168]">
                             {step.desc}
                           </span>
+                        </span>
+                        <span className="max-w-[11rem] text-[12px] font-semibold leading-snug text-[#15171b] lg:hidden">
+                          {step.title}
                         </span>
                       </button>
                     </li>
@@ -228,5 +231,22 @@ export function Process({
         </div>
       </div>
     </section>
+    <section className={`${className} pb-16`}>
+      <div className="mx-auto max-w-7xl px-5">
+        <h2 className="font-display text-2xl font-extrabold text-[#15171b]">Все шаги</h2>
+        <ol className="mt-6 grid gap-4 md:grid-cols-2">
+          {steps.map((step) => (
+            <li key={step.n} className="rounded-xl border border-[#eceef1] bg-white p-5">
+              <p className="text-[12px] font-bold" style={{ color: accent }}>
+                Шаг {step.n}
+              </p>
+              <h3 className="mt-1 text-lg font-extrabold text-[#15171b]">{step.title}</h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-[#5d6168]">{step.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+    </>
   );
 }

@@ -214,9 +214,12 @@ const organization = {
   "@type": ["Organization", "LocalBusiness", "Electrician"],
   "@id": `${SITE}/#organization`,
   name: "ФАЗА.БЕЛ",
+  legalName: "Общество с ограниченной ответственностью «СоюзДронСтрой»",
+  taxID: "691703359",
   url: `${SITE}/`,
   email: "info@fazabel.by",
   telephone: "+375291060170",
+  sameAs: ["https://www.instagram.com/fazabel.by/", "https://t.me/Fazabel"],
   image: `${SITE}/images/header.jpg`,
   logo: `${SITE}/favicon-48.png`,
   description:
@@ -238,7 +241,17 @@ const organization = {
 
 export function jsonLd(path: string) {
   const page = pageByPath(path);
-  const graph: Record<string, unknown>[] = [organization];
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}/#website`,
+      url: `${SITE}/`,
+      name: "ФАЗА.БЕЛ",
+      inLanguage: "ru",
+      publisher: { "@id": `${SITE}/#organization` },
+    },
+    organization,
+  ];
   if (page.article) {
     graph.push({
       "@type": "Article",

@@ -21,7 +21,7 @@ export function Objects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="group relative h-[340px] overflow-hidden rounded-lg border border-black/5 bg-[#15171b]"
+              className="group relative min-h-[340px] overflow-hidden rounded-lg border border-black/5 bg-[#15171b]"
             >
               <motion.img
                 src={o.img}
@@ -33,7 +33,7 @@ export function Objects() {
               <div className="absolute inset-0 bg-linear-to-t from-[#0e1013] via-[#0e1013]/55 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 translate-y-1 p-6 text-white transition-transform duration-300 group-hover:translate-y-0">
                 <h3 className="text-lg font-bold leading-snug">{o.title}</h3>
-                <p className="mt-2 max-h-0 overflow-hidden text-[12px] leading-relaxed text-white/70 opacity-0 transition-all duration-300 group-hover:mt-2 group-hover:max-h-40 group-hover:opacity-100">
+                <p className="mt-2 text-[12px] leading-relaxed text-white/80">
                   {o.desc}
                 </p>
               </div>

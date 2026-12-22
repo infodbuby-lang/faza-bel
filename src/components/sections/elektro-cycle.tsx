@@ -179,6 +179,7 @@ export function ElektroCycleSection() {
   }, [active]);
 
   return (
+    <>
     <section
       ref={sectionRef}
       className="relative bg-white"
@@ -190,7 +191,6 @@ export function ElektroCycleSection() {
             label="Электроснабжение"
             title="Полный цикл работ по электроснабжению"
             text="Берём на себя весь процесс — от технических условий до ежегодной подготовки к осенне-зимнему периоду. Прокрутите страницу, чтобы перейти к следующему этапу."
-            textClassName="hidden lg:block"
             titleClassName="max-lg:text-2xl"
           />
 
@@ -245,7 +245,7 @@ export function ElektroCycleSection() {
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <span
-                          className={`hidden text-[12px] font-semibold uppercase leading-snug lg:block ${
+                          className={`text-[12px] font-semibold uppercase leading-snug ${
                             current ? "text-[#15171b]" : "text-[#5d6168]"
                           }`}
                         >
@@ -286,5 +286,22 @@ export function ElektroCycleSection() {
         </div>
       </div>
     </section>
+    <section className="bg-white pb-16">
+      <div className="mx-auto max-w-7xl px-5">
+        <h2 className="font-display text-2xl font-extrabold text-[#15171b]">Все этапы</h2>
+        <ol className="mt-6 grid gap-4 md:grid-cols-2">
+          {ELEKTRO_STEPS.map((step, index) => (
+            <li key={step} className="rounded-xl border border-[#eceef1] bg-white p-5">
+              <p className="text-[12px] font-bold text-[#f47a20]">
+                Этап {String(index + 1).padStart(2, "0")}
+              </p>
+              <h3 className="mt-1 text-lg font-extrabold text-[#15171b]">{step}</h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-[#5d6168]">{HOW[index]}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+    </>
   );
 }
