@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqList } from "@/components/faq-list";
 import { SectionHead } from "@/components/section-head";
+import { ContactDetails } from "@/components/contact-details";
 import { ContactForm } from "@/components/contact-form";
 import { articleBySlug, serviceBySlug, solutionBySlug } from "@/content/catalog";
 
@@ -64,7 +65,10 @@ export default function ArticlePage() {
       </section>
       <section className="bg-[#15171b] py-14 text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-2">
-          <h2 className="font-display text-3xl font-extrabold">Оставить заявку</h2>
+          <div>
+            <h2 className="font-display text-3xl font-extrabold">Оставить заявку</h2>
+            <ContactDetails />
+          </div>
           <ContactForm source={`Статья: ${article.h1}`} />
         </div>
       </section>

@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ContactDetails } from "@/components/contact-details";
 import { ContactForm } from "@/components/contact-form";
 import { FaqList } from "@/components/faq-list";
 import { ProjectPath } from "@/components/project-path";
@@ -101,6 +102,7 @@ export default function SolutionPage() {
             <p className="mt-3 text-[14px] text-white/65">
               Опишите объект — инженер предложит порядок этапов и подготовит расчёт.
             </p>
+            <ContactDetails />
           </div>
           <ContactForm source={`Решение: ${solution.name}`} />
         </div>

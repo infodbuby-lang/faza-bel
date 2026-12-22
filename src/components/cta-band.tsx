@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { ContactDetails } from "@/components/contact-details";
 import { ORANGE } from "@/lib/constants";
 
 export function CtaBand({
@@ -37,6 +38,7 @@ export function CtaBand({
           <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-white/60">
             {text}
           </p>
+          <ContactDetails />
         </motion.div>
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}

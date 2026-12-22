@@ -63,7 +63,10 @@ export function SiteFooter() {
               <Phone size={15} style={{ color: ORANGE }} /> +375 (29) 10-60-170
             </li>
             <li className="flex items-center gap-3">
-              <Mail size={15} style={{ color: ORANGE }} /> info@fazabel.by
+              <Mail size={15} style={{ color: ORANGE }} />
+              <a href="mailto:info@fazabel.by" className="underline underline-offset-2 transition hover:text-[#f47a20]">
+                info@fazabel.by
+              </a>
             </li>
             <li className="flex items-center gap-3">
               <MapPin size={15} style={{ color: ORANGE }} /> Республика

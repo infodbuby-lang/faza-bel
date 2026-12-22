@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ContactDetails } from "@/components/contact-details";
 import { ContactForm } from "@/components/contact-form";
 import { FaqList } from "@/components/faq-list";
 import { SectionHead } from "@/components/section-head";
@@ -190,9 +191,9 @@ export default function ServicePage() {
           <div>
             <h2 className="font-display text-3xl font-extrabold">Оставить заявку</h2>
             <p className="mt-3 text-[14px] text-white/65">
-              Инженер уточнит объект и подготовит расчёт. Телефон +375 (29) 10-60-170,
-              почта info@fazabel.by.
+              Инженер уточнит объект и подготовит расчёт.
             </p>
+            <ContactDetails />
           </div>
           <ContactForm source={`Услуга: ${service.name}`} />
         </div>

@@ -32,7 +32,15 @@ export default function AboutPage() {
               индустриальный парк «Великий камень».
             </p>
             <p>
-              Для связи: +375 (29) 10-60-170, info@fazabel.by. Офисный график —
+              Для связи:{" "}
+              <a href="tel:+375291060170" className="font-semibold text-[#f47a20]">
+                +375 (29) 10-60-170
+              </a>
+              ,{" "}
+              <a href="mailto:info@fazabel.by" className="font-semibold text-[#f47a20]">
+                info@fazabel.by
+              </a>
+              . Офисный график —
               понедельник–пятница, 9:00–18:00. Аварийный выезд возможен по договору
               обслуживания.
             </p>

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Hero } from "@/components/sections/hero";
 import { WhyUs } from "@/components/sections/why-us";
 import { Objects } from "@/components/sections/objects";
-import { CtaBand } from "@/components/cta-band";
+import { ContactDetails } from "@/components/contact-details";
 import { FaqList } from "@/components/faq-list";
 import { ProjectPath } from "@/components/project-path";
 import { SectionHead } from "@/components/section-head";
@@ -100,15 +100,11 @@ export default function HomePage() {
             <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-white/65">
               Инженер уточнит объект в Минске или Минской области и подготовит расчёт.
             </p>
+            <ContactDetails />
           </div>
           <ContactForm source="Главная" />
         </div>
       </section>
-      <CtaBand
-        label="Контакты"
-        title="Обсудим ваш объект"
-        text="Телефон +375 (29) 10-60-170, почта info@fazabel.by."
-      />
     </>
   );
 }
