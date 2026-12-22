@@ -3,10 +3,12 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ContactDetails } from "@/components/contact-details";
 import { ContactForm } from "@/components/contact-form";
 import { FaqList } from "@/components/faq-list";
+import { PagePhoto } from "@/components/page-photo";
 import { SectionHead } from "@/components/section-head";
+import { StagePicker } from "@/components/stage-picker";
 import { WorkGallery } from "@/components/work-gallery";
 import { serviceBySlug, SERVICES } from "@/content/catalog";
-import { ORANGE, WORK_PHOTOS } from "@/lib/constants";
+import { ORANGE, PAGE_PHOTOS, WORK_PHOTOS } from "@/lib/constants";
 
 export default function ServicePage() {
   const { slug = "" } = useParams();
@@ -29,7 +31,8 @@ export default function ServicePage() {
   return (
     <>
       <section className="bg-[#15171b] py-12 text-white md:py-16">
-        <div className="mx-auto max-w-7xl px-5">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 lg:grid-cols-2">
+          <div>
           <Breadcrumbs
             items={[
               { href: "/", label: "Главная" },
@@ -63,6 +66,10 @@ export default function ServicePage() {
               Позвонить
             </a>
           </div>
+          </div>
+          {PAGE_PHOTOS[service.slug] && (
+            <PagePhoto src={PAGE_PHOTOS[service.slug].src} alt={PAGE_PHOTOS[service.slug].alt} />
+          )}
         </div>
       </section>
 
@@ -93,6 +100,33 @@ export default function ServicePage() {
               photo.src.endsWith(name),
             ),
           )}
+        />
+      )}
+      {["remont-i-modernizaciya", "proekt-i-smeta"].includes(service.slug) && (
+        <WorkGallery
+          label="Работы"
+          title="Трассы и освещение на объекте"
+          photos={WORK_PHOTOS.filter((photo) =>
+            ["cable-trays.jpg", "hall-lights.jpg", "hall-chandeliers.jpg"].some((name) =>
+              photo.src.endsWith(name),
+            ),
+          )}
+        />
+      )}
+      {["vvod-v-ekspluataciyu", "podgotovka-k-zime", "tehnicheskie-usloviya"].includes(service.slug) && (
+        <WorkGallery
+          label="Объект"
+          title="Фасад и освещение"
+          photos={WORK_PHOTOS.filter((photo) =>
+            ["facade-night.jpg", "facade-night-front.jpg"].some((name) => photo.src.endsWith(name)),
+          )}
+        />
+      )}
+      {["akt-razgranicheniya", "ispolnitelnaya-dokumentaciya", "tehnicheskoe-obsluzhivanie"].includes(service.slug) && (
+        <WorkGallery
+          label="Щиты"
+          title="Щиты на объекте"
+          photos={WORK_PHOTOS.filter((photo) => photo.src.endsWith("panels.jpg"))}
         />
       )}
       {service.slug === "naladka-i-efi" && (
@@ -138,19 +172,7 @@ export default function ServicePage() {
       <section className="bg-[#f7f7f8] py-14">
         <div className="mx-auto max-w-7xl px-5">
           <SectionHead label="Порядок" title="Этапы работы" />
-          <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {service.steps.map((step, index) => (
-              <li key={step.title} className="rounded-xl bg-white p-5">
-                <span className="text-[12px] font-bold" style={{ color: ORANGE }}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-2 font-bold">{step.title}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#5d6168]">
-                  {step.text}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <StagePicker steps={service.steps} />
         </div>
       </section>
 

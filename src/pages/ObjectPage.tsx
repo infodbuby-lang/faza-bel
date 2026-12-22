@@ -4,10 +4,11 @@ import { ContactDetails } from "@/components/contact-details";
 import { ContactForm } from "@/components/contact-form";
 import { FaqList } from "@/components/faq-list";
 import { SectionHead } from "@/components/section-head";
-import { ObjectScheme } from "@/components/object-scheme";
+import { PagePhoto } from "@/components/page-photo";
+import { StagePicker } from "@/components/stage-picker";
 import { WorkGallery } from "@/components/work-gallery";
 import { objectBySlug, serviceBySlug, solutionBySlug } from "@/content/catalog";
-import { ORANGE, WORK_PHOTOS } from "@/lib/constants";
+import { ORANGE, PAGE_PHOTOS, WORK_PHOTOS } from "@/lib/constants";
 
 const OBJECT_PHOTOS: Record<string, string[]> = {
   ofis: ["hall-lights.jpg", "hall-chandeliers.jpg", "cable-trays.jpg", "panels.jpg"],
@@ -31,13 +32,18 @@ export default function ObjectPage() {
   return (
     <>
       <section className="bg-[#15171b] py-12 text-white md:py-16">
-        <div className="mx-auto max-w-7xl px-5">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 lg:grid-cols-2">
+          <div>
           <Breadcrumbs items={[{ href: "/", label: "Главная" }, { href: "/obekty", label: "Объекты" }, { label: item.name }]} />
           <h1 className="mt-5 max-w-3xl font-display text-3xl font-extrabold md:text-5xl">{item.h1}</h1>
           <p className="mt-4 max-w-2xl text-[15px] text-white/65">{item.lead}</p>
           <Link to="/contacts" className="mt-8 inline-flex rounded-md px-6 py-3 text-sm font-semibold text-white" style={{ background: ORANGE }}>
             Рассчитать стоимость
           </Link>
+          </div>
+          {PAGE_PHOTOS[item.slug] && (
+            <PagePhoto src={PAGE_PHOTOS[item.slug].src} alt={PAGE_PHOTOS[item.slug].alt} />
+          )}
         </div>
       </section>
       <section className="bg-white py-14">
@@ -51,10 +57,11 @@ export default function ObjectPage() {
             </article>
           ))}
           <h2 className="font-display text-2xl font-extrabold">Услуги для этого объекта</h2>
-          <ObjectScheme
-            steps={item.services
-              .map((slug) => serviceBySlug(slug)?.name)
-              .filter((name): name is string => Boolean(name))}
+          <StagePicker
+            steps={item.services.flatMap((slug) => {
+              const service = serviceBySlug(slug);
+              return service ? [{ title: service.name, text: service.lead, href: service.path }] : [];
+            })}
           />
           <ul className="mt-4 space-y-2">
             {item.services.map((slug) => {

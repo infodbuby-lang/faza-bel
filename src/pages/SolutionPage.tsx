@@ -3,10 +3,19 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ContactDetails } from "@/components/contact-details";
 import { ContactForm } from "@/components/contact-form";
 import { FaqList } from "@/components/faq-list";
+import { PagePhoto } from "@/components/page-photo";
 import { ProjectPath } from "@/components/project-path";
 import { SectionHead } from "@/components/section-head";
+import { WorkGallery } from "@/components/work-gallery";
 import { serviceBySlug, solutionBySlug } from "@/content/catalog";
-import { ORANGE } from "@/lib/constants";
+import { ORANGE, PAGE_PHOTOS, WORK_PHOTOS } from "@/lib/constants";
+
+const SOLUTION_PHOTOS: Record<string, string[]> = {
+  "podklyuchit-elektrichestvo": ["facade-night.jpg", "facade-night-front.jpg", "panels.jpg"],
+  "elektrosnabzhenie-pod-klyuch": ["belexpo-lift.jpg", "cable-trays.jpg", "panels.jpg", "hall-lights.jpg"],
+  "sdat-obekt-v-ekspluataciyu": ["panels.jpg", "facade-night.jpg", "facade-night-front.jpg"],
+  "otvetstvennyj-za-elektrohozyajstvo": ["panels.jpg", "cable-trays.jpg"],
+};
 
 export default function SolutionPage() {
   const { slug = "" } = useParams();
@@ -25,7 +34,8 @@ export default function SolutionPage() {
   return (
     <>
       <section className="bg-[#15171b] py-12 text-white md:py-16">
-        <div className="mx-auto max-w-7xl px-5">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 lg:grid-cols-2">
+          <div>
           <Breadcrumbs
             items={[
               { href: "/", label: "Главная" },
@@ -46,6 +56,10 @@ export default function SolutionPage() {
           >
             Рассчитать стоимость
           </Link>
+          </div>
+          {PAGE_PHOTOS[solution.slug] && (
+            <PagePhoto src={PAGE_PHOTOS[solution.slug].src} alt={PAGE_PHOTOS[solution.slug].alt} />
+          )}
         </div>
       </section>
 
@@ -87,6 +101,16 @@ export default function SolutionPage() {
           ))}
         </div>
       </section>
+
+      {SOLUTION_PHOTOS[solution.slug] && (
+        <WorkGallery
+          label="Работы"
+          title="Фото с объектов"
+          photos={WORK_PHOTOS.filter((photo) =>
+            SOLUTION_PHOTOS[solution.slug].some((name) => photo.src.endsWith(name)),
+          )}
+        />
+      )}
 
       <section className="bg-white py-14">
         <div className="mx-auto max-w-7xl px-5">

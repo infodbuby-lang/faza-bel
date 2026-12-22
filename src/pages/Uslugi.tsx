@@ -4,7 +4,7 @@ import { CtaBand } from "@/components/cta-band";
 import { ProjectPath } from "@/components/project-path";
 import { SectionHead } from "@/components/section-head";
 import { SERVICES } from "@/content/catalog";
-import { ORANGE } from "@/lib/constants";
+import { ORANGE, PAGE_PHOTOS } from "@/lib/constants";
 
 const GROUPS = [
   { title: "Подготовка", slugs: ["tehnicheskie-usloviya", "proekt-i-smeta", "akt-razgranicheniya"] },
@@ -42,12 +42,17 @@ export default function UslugiPage() {
                     <Link
                       key={slug}
                       to={service.path}
-                      className="rounded-xl border border-[#eceef1] p-5 transition hover:border-[#f47a20]"
+                      className="overflow-hidden rounded-xl border border-[#eceef1] transition hover:border-[#f47a20]"
                     >
+                      {PAGE_PHOTOS[service.slug] && (
+                        <img src={PAGE_PHOTOS[service.slug].src} alt={PAGE_PHOTOS[service.slug].alt} className="h-36 w-full object-cover" />
+                      )}
+                      <div className="p-5">
                       <h3 className="font-bold">{service.name}</h3>
                       <p className="mt-2 text-[14px] leading-relaxed text-[#5d6168]">
                         {service.lead}
                       </p>
+                      </div>
                     </Link>
                   );
                 })}

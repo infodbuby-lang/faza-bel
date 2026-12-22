@@ -3,6 +3,81 @@ import { ShieldCheck, Layers, Smartphone, Headset } from "lucide-react";
 
 export const CLIENT_ADDRESS = "г. Минск, пр. Победителей 57, офис 8Н";
 
+export const PAGE_PHOTOS: Record<string, { src: string; alt: string }> = {
+  "tehnicheskie-usloviya": {
+    src: "/images/works/facade-night-front.jpg",
+    alt: "Подсвеченный фасад здания ночью",
+  },
+  "proekt-i-smeta": {
+    src: "/images/works/cable-trays.jpg",
+    alt: "Кабельные трассы и светильники на потолке",
+  },
+  "akt-razgranicheniya": {
+    src: "/images/works/panels.jpg",
+    alt: "Собранные электрические щиты",
+  },
+  "postavka-i-montazh": {
+    src: "/images/works/belexpo-lift.jpg",
+    alt: "Монтажные работы у фасада BELEXPO",
+  },
+  "naladka-i-efi": {
+    src: "/images/works/panels.jpg",
+    alt: "Собранные электрические щиты",
+  },
+  "ispolnitelnaya-dokumentaciya": {
+    src: "/images/works/panels.jpg",
+    alt: "Собранные электрические щиты",
+  },
+  "vvod-v-ekspluataciyu": {
+    src: "/images/works/facade-night.jpg",
+    alt: "Ночная подсветка фасада здания",
+  },
+  "tehnicheskoe-obsluzhivanie": {
+    src: "/images/works/panels.jpg",
+    alt: "Собранные электрические щиты",
+  },
+  "podgotovka-k-zime": {
+    src: "/images/works/facade-night.jpg",
+    alt: "Ночная подсветка фасада здания",
+  },
+  "remont-i-modernizaciya": {
+    src: "/images/works/cable-trays.jpg",
+    alt: "Кабельные трассы и светильники на потолке",
+  },
+  ofis: {
+    src: "/images/works/hall-lights.jpg",
+    alt: "Освещение потолка в большом зале",
+  },
+  magazin: {
+    src: "/images/works/hall-chandeliers.jpg",
+    alt: "Светильники и подсветка в интерьере",
+  },
+  "sklad-proizvodstvo": {
+    src: "/images/works/cable-trays.jpg",
+    alt: "Кабельные трассы и светильники на потолке",
+  },
+  zastrojshchikam: {
+    src: "/images/works/belexpo-lift.jpg",
+    alt: "Монтажные работы у фасада BELEXPO",
+  },
+  "podklyuchit-elektrichestvo": {
+    src: "/images/works/facade-night-front.jpg",
+    alt: "Подсвеченный фасад здания ночью",
+  },
+  "elektrosnabzhenie-pod-klyuch": {
+    src: "/images/works/belexpo-lift.jpg",
+    alt: "Монтажные работы у фасада BELEXPO",
+  },
+  "sdat-obekt-v-ekspluataciyu": {
+    src: "/images/works/panels.jpg",
+    alt: "Собранные электрические щиты",
+  },
+  "otvetstvennyj-za-elektrohozyajstvo": {
+    src: "/images/works/panels.jpg",
+    alt: "Собранные электрические щиты",
+  },
+};
+
 export const ORANGE = "#f47a20";
 export const PURPLE = "#6155F5";
 export const DARK = "#15171b";
