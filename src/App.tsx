@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useLayoutEffect } from "react";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CallButton } from "@/components/call-button";
@@ -48,6 +49,7 @@ export function AppRoutes() {
       <ScrollToTop />
       <Seo pathname={pathname} />
       <Analytics route={pathname} path={pathname} />
+      <SpeedInsights route={pathname} />
       <div className="min-h-screen bg-white font-sans text-[#15171b] antialiased">
         <SiteHeader />
         <Routes>
